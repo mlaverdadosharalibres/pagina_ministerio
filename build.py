@@ -18,6 +18,7 @@ from site_builder.database import load_data
 from site_builder.links import sync_links, load_principal_pastor
 from site_builder.content import render_markdown
 from site_builder.congregational_life import load_sections
+from site_builder.encargados import load_encargados
 from site_builder.weekly import load_weekly
 from site_builder.preaching import sync_preaching, add_previews
 from site_builder.verify import verify_site
@@ -145,6 +146,7 @@ def build(base_url=None):
                    pastor_principal=load_principal_pastor(ROOT),
                    predicaciones_ordenadas=predicaciones_ordenadas, agenda=activities, proximas=upcoming,
                    vida_secciones=load_sections(ROOT, data['ministerios']),
+                   encargados=load_encargados(ROOT),
                    faith=json.loads((ROOT / 'content/declaracion-fe.json').read_text(encoding='utf-8')),
                    faith_contact=json.loads((ROOT / 'content/contacto-fe.json').read_text(encoding='utf-8')),
                    nav=PAGES, base_url=base, year=date.today().year,

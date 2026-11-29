@@ -1,3 +1,32 @@
+# Encargado y esposa de cada congregación
+
+Los nombres de los encargados se mantienen en la ficha de cada congregación.
+El nombre de su esposa y la fotografía se configuran en `content/encargados.json`,
+usando como clave el identificador de la congregación (`ID_IGLESIA` del Excel).
+Ambato usa `1`; las congregaciones anteriores conservan `santiago-chile` y `ecuador`.
+
+1. Copie la foto a `assets/images/encargados/`, por ejemplo `1.jpeg`.
+2. Agregue o edite la entrada correspondiente en `content/encargados.json`:
+
+```json
+{
+  "1": {
+    "esposa": "Marcia Yolanda Chadan Vilañas",
+    "foto": "assets/images/encargados/1.jpeg"
+  }
+}
+```
+
+Para otra congregación, agregue una entrada con su propio identificador, separada
+por una coma. Use `""` si falta el nombre o la fotografía: los campos vacíos no se
+muestran. La fotografía es independiente de la imagen del templo y se presenta
+completa, sin recortes. Guarde los cambios y ejecute `VER PAGINA.cmd`.
+
+El Excel original no se publica ni se importa automáticamente al abrir la página.
+Sus cambios deben incorporarse a la base del proyecto; `DIRECCION` contiene la
+dirección escrita y `LINK_MAPS` puede contener una URL HTTPS o el texto para buscar
+en Maps. Los horarios se relacionan mediante `ID_IGLESIA`.
+
 # Fotos del servicio en hospitales
 
 1. Copie las fotos a `assets/images/fotos`. Use nombres sencillos, por ejemplo `hospitales-01.jpg` y `hospitales-02.jpg`.
