@@ -1,5 +1,5 @@
 .faith-icon { display: inline-block; vertical-align: middle; flex: 0 0 auto; }
-.purpose, .faith-invitation, .faith-heading, .faith-instruction { text-align: center; }
+.purpose, .faith-invitation, .faith-heading, .faith-instruction { text-align: justify; }
 .purpose > p { color: var(--muted); }
 .purpose-grid, .faith-grid { display: grid; gap: 20px; }
 .purpose-card, .faith-card { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
@@ -21,7 +21,7 @@
 .faith-card h2 .faith-icon { color: var(--gold-dark); }
 .faith-article { border-top: 1px solid var(--line); }
 .faith-article h3 { margin: 0; font-family: var(--sans); }
-.article-toggle { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) 20px; align-items: center; gap: 9px; width: 100%; padding: 9px 0; min-height: 44px; border: 0; background: transparent; color: var(--ink); text-align: left; font-size: 1rem; line-height: 1.35; }
+.article-toggle { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) 20px; align-items: center; gap: 9px; width: 100%; padding: 9px 0; min-height: 44px; border: 0; background: transparent; color: var(--ink); text-align: justify; font-size: 1rem; line-height: 1.35; }
 .article-toggle:hover, .article-toggle[aria-expanded="true"] { color: var(--primary); }
 .article-number { color: var(--gold-dark); font-size: .875rem; }
 .article-toggle .faith-icon { width: 20px; height: 20px; }
