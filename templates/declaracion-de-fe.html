@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% from 'faith-icons.html' import icon %}
+{% block content %}
+<div class="container faith-page">
+  <header class="faith-heading">{{ icon('book-open') }}<p class="eyebrow">MINISTERIO EVANGELÍSTICO LA VERDAD OS HARÁ LIBRES</p><h1>Declaración de fe</h1><hr><p>{{ faith.intro }}</p></header>
+  <p class="faith-instruction">Selecciona un artículo para conocer su contenido y fundamentos bíblicos.</p>
+  <div class="faith-grid">
+    {% for category in faith.categories %}{% set category_index = loop.index0 %}
+    <section class="faith-card"><h2>{{ icon(category.icon) }}{{ category.title }}</h2>
+      {% for article in faith.articles if article.category == category_index %}
+      <div class="faith-article">
+        <h3><button type="button" id="article-button-{{ article.number }}" class="article-toggle" aria-expanded="false" aria-controls="article-{{ article.number }}"><span class="article-number">{{ '%02d'|format(article.number) }}</span><span>{{ article.title }}</span><span class="article-plus">{{ icon('plus') }}</span><span class="article-minus" hidden>{{ icon('minus') }}</span></button></h3>
+        <div id="article-{{ article.number }}" class="article-body" role="region" aria-labelledby="article-button-{{ article.number }}" hidden>{% for paragraph in article.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}<button type="button" class="text-link article-close" data-article="{{ article.number }}">Cerrar artículo {{ icon('chevron-up') }}</button></div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+  <section class="faith-commitment"><h2>Compromiso doctrinal</h2><p>{{ faith.commitment }}</p><p class="faith-reference">{{ faith.reference }}</p><p class="faith-reference">{{ faith.version }}</p></section>
+  <section class="faith-invitation" id="contacto-declaracion" tabindex="-1">{{ icon('messages-square') }}<h2>¿Deseas conocer más sobre nuestra declaración de fe?</h2><p>Si deseas profundizar en nuestra declaración de fe, conocer sus fundamentos bíblicos o aclarar alguna inquietud, te invitamos a ponerte en contacto con nuestro ministerio.</p><button type="button" class="button" id="open-faith-form" aria-expanded="false" aria-controls="faith-form-panel">Contáctanos {{ icon('mail') }}</button></section>
+  {% include 'contacto-fe.html' %}
+  <noscript><p>Activa JavaScript para desplegar los artículos y utilizar el formulario de contacto.</p><section aria-label="Artículos de la declaración de fe">{% for article in faith.articles %}<h2>{{ article.number }}. {{ article.title }}</h2>{% for paragraph in article.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}{% endfor %}</section></noscript>
+</div>
+<script src="assets/js/faith.js" defer></script>
+{% endblock %}

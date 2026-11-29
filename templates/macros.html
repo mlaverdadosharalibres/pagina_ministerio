@@ -1,0 +1,83 @@
+{% macro congregation_folders(groups, countries, prefix) %}
+<section class="container section" data-folder-directory data-filter-group id="congregaciones">
+  <h2 tabindex="-1">Elija una congregación</h2>
+  <div class="filter-bar" data-filter-controls hidden>
+    <div><label for="pais-carpeta">País</label><select id="pais-carpeta" data-filter="country"><option value="">Todos los países</option>{% for country in countries.values() %}<option value="{{ country.id }}">{{ country.nombre }}</option>{% endfor %}</select></div>
+    <div><label for="buscar-carpeta">Congregación o ciudad</label><input id="buscar-carpeta" type="search" data-search placeholder="Buscar congregación…"></div>
+    <p class="filter-count" data-count role="status" aria-live="polite"></p>
+  </div>
+  <div class="life-grid">
+    {% for group in groups %}{% set church = group.iglesia %}
+    <a class="simple-card folder-card" href="#{{ prefix }}-{{ church.id }}" data-folder-link data-filter-item data-country="{{ church.pais if church.pais is defined else '' }}" data-search-text="{{ church.nombre }} {{ church.ciudad|default('') }} {{ countries[church.pais].nombre if church.pais is defined else '' }}">
+      {% set country_name = countries[church.pais].nombre|lower if church.pais is defined else '' %}
+      {% set flag = {'chile': 'chile', 'ecuador': 'ecuador'}.get(country_name) %}
+      {% if flag %}<img class="country-flag" src="assets/icons/banderas/{{ flag }}.svg" width="60" height="40" alt="" aria-hidden="true">{% endif %}
+      <h3>{{ church.nombre }}</h3>
+      {% if church.pais is defined %}<p>{{ countries[church.pais].nombre }}{% if church.ciudad %} · {{ church.ciudad }}{% endif %}</p>{% endif %}
+      <span class="text-link">Ver congregación →</span>
+    </a>
+    {% else %}<p>No hay congregaciones publicadas.</p>{% endfor %}
+  </div>
+  <p class="empty-state" data-no-results hidden>No hay congregaciones que coincidan con su búsqueda.</p>
+</section>
+{% endmacro %}
+
+{% macro folder_back(name) %}
+<nav class="folder-breadcrumb" aria-label="Ruta de navegación" data-folder-back hidden><a href="#congregaciones">← Congregaciones</a><span aria-hidden="true"> / </span><span>{{ name }}</span></nav>
+{% endmacro %}
+
+{% macro heading(title, intro, eyebrow='Ministerio Evangelístico') %}
+<section class="page-heading"><div class="container"><p class="eyebrow">{{ eyebrow }}</p><h1>{{ title }}</h1><p class="lead">{{ intro }}</p></div></section>
+{% endmacro %}
+
+{% macro badge(item) %}{% if item.ejemplo %}<span class="badge">Contenido de ejemplo</span>{% endif %}{% endmacro %}
+
+{% macro map_link(item) %}
+{% if item.mapa %}<a class="text-link map-link" href="{{ item.mapa }}" rel="noopener noreferrer" aria-label="Ver ubicación de {{ item.nombre }} en el mapa">
+<svg class="social-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+Ver ubicación en el mapa <span aria-hidden="true">↗</span></a>{% endif %}
+{% endmacro %}
+
+{% macro empty(title, text) %}<div class="empty-state"><span class="ornament" aria-hidden="true">✦</span><h2>{{ title }}</h2><p>{{ text }}</p></div>{% endmacro %}
+
+{% macro predicacion_card(item, churches, countries) %}
+<article class="predicacion-card video-card" data-filter-item data-search-text="{{ item.titulo }}" id="{{ item.id }}">
+  {{ badge(item) }}
+  {% if item.youtube %}<a class="video-link" href="{{ item.youtube }}" target="_blank" rel="noopener noreferrer" aria-label="Ver {{ item.titulo }} en YouTube (abre otra pestaña)">{% endif %}
+  <div class="video-thumbnail"><img class="{% if item.imagen_institucional %}is-institutional{% endif %}" src="{{ item.miniatura }}"{% if not item.imagen_institucional %} data-fallback="assets/images/identidad/logo-transparente.png"{% endif %} alt="" width="480" height="270" loading="lazy" referrerpolicy="no-referrer">{% if item.youtube %}<span class="video-play" aria-hidden="true">▶</span>{% endif %}</div>
+  <h2>{{ item.titulo }}</h2>
+  {% if item.youtube %}<span class="text-link">Ver en YouTube <span aria-hidden="true">↗</span></span></a>{% endif %}
+  {% if item.texto_biblico != 'No indicado' %}<p class="scripture">{{ item.texto_biblico }}</p>{% endif %}
+  <p>{{ item.descripcion }}</p>
+  {% if item.predicador != 'No indicado' or item.fecha %}<p class="meta">{% if item.predicador != 'No indicado' %}{{ item.predicador }}{% endif %}{% if item.fecha %} · <time datetime="{{ item.fecha }}">{{ item.fecha|fecha }}</time>{% endif %}</p>{% endif %}
+  <p class="meta"><a href="congregacion-{{ item.congregacion }}.html">{{ churches[item.congregacion].nombre }}</a> · {{ countries[churches[item.congregacion].pais].nombre }}</p>
+  {% if not item.youtube %}<p class="availability">Enlace de YouTube pendiente de incorporar</p>{% endif %}
+</article>
+{% endmacro %}
+
+{% macro social_icon(name) %}
+<svg class="social-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+{% if name|lower == 'youtube' %}
+<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 6 3-6 3z" fill="var(--social-icon-cutout, white)"/>
+{% elif name|lower == 'facebook' %}
+<path d="M14 22v-9h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.4C17.3 1.2 16.2 1 15 1c-3.4 0-5 2-5 5v3H7v4h3v9z"/>
+{% elif name|lower == 'instagram' %}
+<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/>
+{% elif name|lower == 'tiktok' %}
+<path d="M14 2h3c.4 2.6 1.8 4 4 4.4v3.2c-1.5 0-3-.5-4-1.3V16a6 6 0 1 1-6-6v3.2a2.8 2.8 0 1 0 3 2.8z"/>
+{% elif name|lower in ['x', 'twitter'] %}
+<path d="M4 3h4l12 18h-4z"/><path d="m20 3-16 18" fill="none" stroke="currentColor" stroke-width="2"/>
+{% else %}
+<path d="m10 14 4-4m-5 7-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2-2 2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" fill="none" stroke="currentColor" stroke-width="2"/>
+{% endif %}
+</svg>
+{% endmacro %}
+
+{% macro contact_links(item) %}
+<div class="contact-links">
+  {% if item.correo %}<a class="button" href="mailto:{{ item.correo }}">Escribir un correo</a>{% endif %}
+  {% if item.whatsapp %}<a class="button button-outline" href="https://wa.me/{{ item.whatsapp|whatsapp }}" rel="noopener noreferrer">Contactar por WhatsApp</a>{% endif %}
+  {% if item.telefono %}<a class="text-link" href="tel:{{ item.telefono|telefono }}">Llamar: {{ item.telefono }}</a>{% endif %}
+</div>
+{% if item.redes %}<ul class="social-links">{% for red in item.redes %}<li><a href="{{ red.url }}" rel="noopener noreferrer">{{ social_icon(red.nombre) }}<span>{{ red.nombre }}</span> <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>{% endif %}
+{% endmacro %}

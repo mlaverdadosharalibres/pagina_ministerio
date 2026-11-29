@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import heading, badge, empty %}
+{% block content %}
+{{ heading('Galería', 'Imágenes que acompañan la historia y la vida de nuestro ministerio.', 'Vida en comunidad') }}
+<section class="container section"><div class="gallery-grid">{% for item in galeria %}<figure class="gallery-item"><a href="{{ item.foto }}"><img src="{{ item.foto }}" alt="{{ item.alt }}" width="720" height="480" loading="lazy"></a><figcaption>{{ badge(item) }}<h2>{{ item.titulo }}</h2><p>{{ item.descripcion }}</p><a class="text-link" href="congregacion-{{ item.congregacion }}.html">{{ congregacion_por_id[item.congregacion].nombre }}</a></figcaption></figure>{% endfor %}</div>{% if not galeria %}{{ empty('Un espacio para nuestros recuerdos', 'Las fotografías se incorporarán una vez que contemos con imágenes autorizadas de nuestras congregaciones.') }}{% endif %}</section>
+{% endblock %}

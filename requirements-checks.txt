@@ -1,0 +1,2 @@
+# Opcional, solo para repetir las pruebas de navegador. No se usa al publicar.
+playwright==1.63.0

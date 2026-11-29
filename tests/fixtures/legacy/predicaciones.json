@@ -1,0 +1,15 @@
+[
+  {
+    "id": "predicacion-ejemplo",
+    "titulo": "[EJEMPLO] Título de la predicación",
+    "predicador": "[PENDIENTE: predicador]",
+    "fecha": "",
+    "congregacion": "congregacion-ejemplo-a",
+    "texto_biblico": "[PENDIENTE: texto bíblico principal]",
+    "descripcion": "Espacio reservado para una predicación. El audio y la fecha se incorporarán cuando exista material autorizado.",
+    "audio": "",
+    "youtube": "",
+    "categoria": "[PENDIENTE: categoría]",
+    "ejemplo": true
+  }
+]

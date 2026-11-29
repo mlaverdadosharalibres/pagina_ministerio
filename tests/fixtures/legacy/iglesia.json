@@ -1,0 +1,14 @@
+{
+  "nombre": "Ministerio Evangelístico - La Verdad Os Hará Libre",
+  "nombre_corto": "La Verdad Os Hará Libre",
+  "lema": "Y conoceréis la verdad, y la verdad os hará libres.",
+  "referencia": "Juan 8:32",
+  "identidad": "Pentecostal tradicional · Sana doctrina · Senda antigua",
+  "presentacion": "Bienvenidos al sitio del Ministerio Evangelístico - La Verdad Os Hará Libre. Un espacio para conocer nuestra iglesia, encontrar una congregación y acompañar la vida del ministerio.",
+  "historia": "[PENDIENTE: incorporar la historia oficial del ministerio, sus inicios y acontecimientos importantes.]",
+  "mision": "[PENDIENTE: incorporar la misión aprobada por el ministerio.]",
+  "vision": "[PENDIENTE: incorporar la visión aprobada por el ministerio.]",
+  "fe": [
+    {"titulo": "Declaración de fe", "texto": "[PENDIENTE: incorporar la declaración de fe oficial aprobada por las autoridades del ministerio.]"}
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Biblia abierta y cadenas rotas</title>
+  <path d="M3 17q6-3 13 1 7-4 13-1v11q-7-3-13 0-6-3-13 0z" fill="#e1c88a" stroke="#2f3b6b" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M16 18v10" stroke="#2f3b6b" stroke-width="2"/>
+  <g fill="none" stroke="#384f95" stroke-width="3" stroke-linecap="round">
+    <path d="M10 7 8 5a3 3 0 0 0-4 4l3 3a3 3 0 0 0 4 0"/>
+    <path d="m22 7 2-2a3 3 0 0 1 4 4l-3 3a3 3 0 0 1-4 0"/>
+  </g>
+  <path d="m16 3-2 5h3l-2 5" fill="none" stroke="#77602d" stroke-width="2" stroke-linejoin="round"/>
+</svg>

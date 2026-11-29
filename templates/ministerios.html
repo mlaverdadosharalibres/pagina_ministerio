@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import heading, badge, empty, congregation_folders, folder_back %}
+{% block content %}
+{{ heading('Vida congregacional', 'Labores y servicios que acompañan de forma permanente nuestra vida en comunidad.', 'Compartir y servir') }}
+<section class="container section">
+  <div class="section-heading"><p class="lead">Conozca nuestras áreas de servicio y sus experiencias a lo largo del tiempo.</p><a class="text-link" href="actividades.html">Agenda semanal y encuentros especiales <span aria-hidden="true">→</span></a></div>
+</section>
+{% set folder_groups = grupos_congregaciones + ([{'iglesia': {'id': 'sin-asignar', 'nombre': 'Servicios sin congregación asignada'}, 'ministerios': ministerios_sin_asignar}] if ministerios_sin_asignar else []) %}
+<div data-folder-browser>
+{{ congregation_folders(folder_groups, pais_por_id, 'vida') }}
+{% set rendered = namespace(ids=[]) %}
+{% for grupo in folder_groups %}
+<section class="container section" data-folder-panel aria-labelledby="vida-{{ grupo.iglesia.id }}">
+  {{ folder_back(grupo.iglesia.nombre) }}
+  <h2 id="vida-{{ grupo.iglesia.id }}" tabindex="-1">{{ grupo.iglesia.nombre }}</h2>
+  {% if grupo.iglesia.id != 'sin-asignar' %}<p><a class="text-link" href="congregacion-{{ grupo.iglesia.id }}.html">Ver ubicación y contacto</a></p>{% endif %}
+  <div class="life-grid">
+    {% for item in grupo.ministerios %}
+    {% set sections = vida_secciones[item.id] %}
+    <article class="simple-card life-card" id="{{ item.id if item.id not in rendered.ids else grupo.iglesia.id ~ '-' ~ item.id }}">
+      {% set rendered.ids = rendered.ids + [item.id] %}
+      {% if item.foto %}<img class="card-photo" src="{{ item.foto }}" alt="{{ item.nombre }}" width="600" height="400" loading="lazy">{% endif %}
+      {{ badge(item) }}<h3>{{ item.nombre }}</h3><p>{{ item.descripcion }}</p>
+      {% if sections.informacion is defined %}<div class="life-information">{{ sections.informacion|markdown }}</div>{% endif %}
+      {% if sections.galeria is defined %}<section class="life-gallery"><h4>Galería</h4><div class="life-photos">{{ sections.galeria|markdown }}</div></section>{% endif %}
+      {% if sections.historial is defined %}<section class="life-history"><h4>Experiencias y registros</h4>{{ sections.historial|markdown }}</section>{% endif %}
+    </article>
+    {% else %}<p class="empty-state">Esta congregación aún no tiene servicios publicados.</p>{% endfor %}
+  </div>
+</section>
+{% endfor %}
+</div>
+{% endblock %}

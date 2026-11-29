@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import heading, contact_links %}
+{% block content %}
+{{ heading('Conversemos', 'Gracias por su interés en conocer nuestro ministerio. Su visita será bienvenida.', 'Contacto') }}
+<div class="container section detail-grid"><section><h2>Contacto del ministerio</h2><p>{{ contactos.texto }}</p>{{ contact_links(contactos) }}{% if contactos.correo %}<p><a href="mailto:{{ contactos.correo }}">{{ contactos.correo }}</a></p>{% endif %}{% if not contactos.correo and not contactos.whatsapp and not contactos.telefono %}<p class="availability">Los medios de contacto estarán disponibles cuando se confirme la información oficial.</p>{% endif %}</section><aside class="detail-sidebar"><p class="eyebrow">Su primera visita</p><h2>Encuentre una congregación</h2><p>Consulte en el directorio la dirección, los horarios de culto y los medios de contacto de cada congregación.</p><a class="button" href="congregaciones.html">Ver congregaciones <span aria-hidden="true">→</span></a><h3>Acerca de este sitio</h3><p class="meta">Puede consultar sobre nuestra fe mediante el <a href="declaracion-de-fe.html#contacto-declaracion">formulario de contacto de la declaración de fe</a>. No utilizamos publicidad ni cookies de seguimiento. Los enlaces a YouTube, WhatsApp, mapas y redes sociales abren servicios externos con sus propias políticas de privacidad.</p></aside></div>
+{% if pastor_principal %}
+<section class="container section" aria-labelledby="pastor-principal" id="pastor">
+  <p class="eyebrow">Pastor principal</p>
+  <h2 id="pastor-principal">{{ pastor_principal.nombre }}</h2>
+  {% if pastor_principal.foto %}<img class="pastor-photo" src="{{ pastor_principal.foto }}" alt="{{ pastor_principal.nombre }}" loading="lazy">{% endif %}
+  {% if pastor_principal.descripcion %}<p>{{ pastor_principal.descripcion }}</p>{% endif %}
+  {{ contact_links(pastor_principal) }}
+</section>
+{% endif %}
+{% endblock %}

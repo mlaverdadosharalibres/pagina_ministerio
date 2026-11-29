@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import heading, predicacion_card, empty %}
+{% block content %}
+{{ heading('Predicaciones', 'Un espacio para escuchar las predicaciones y meditar en la Palabra de Dios.', 'La predicación de la Palabra') }}
+<section class="container section" data-filter-group>
+  <div class="filter-bar title-filter" data-filter-controls hidden>
+    <div><label for="buscar-predicacion">Buscar por título</label><input id="buscar-predicacion" type="search" data-search placeholder="Escriba el título de una predicación…"></div>
+    <p class="filter-count" data-count role="status" aria-live="polite"></p>
+  </div>
+  <div class="predicacion-intro"><img src="assets/icons/biblia-abierta.svg" alt="" width="40" height="40"><p class="meta">Seleccione una predicación para ver el video en YouTube.</p></div>
+  <div class="predicacion-grid">{% for item in predicaciones_ordenadas %}{{ predicacion_card(item, congregacion_por_id, pais_por_id) }}{% else %}{{ empty('Predicaciones en preparación', 'Próximamente se incorporarán enlaces a los videos.') }}{% endfor %}</div>
+  <p class="empty-state" data-no-results hidden>No hay predicaciones con ese título.</p>
+</section>
+{% endblock %}

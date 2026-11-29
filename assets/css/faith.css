@@ -1,0 +1,52 @@
+.faith-icon { display: inline-block; vertical-align: middle; flex: 0 0 auto; }
+.purpose, .faith-invitation, .faith-heading, .faith-instruction { text-align: center; }
+.purpose > p { color: var(--muted); }
+.purpose-grid, .faith-grid { display: grid; gap: 20px; }
+.purpose-card, .faith-card { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.purpose-card { padding: 26px 20px; }
+.purpose-card > .faith-icon, .faith-invitation > .faith-icon, .faith-heading > .faith-icon { width: 34px; height: 34px; color: var(--gold-dark); margin-bottom: 18px; }
+.purpose-card h3 { font-size: 1.6rem; }
+.faith-reference { color: var(--muted); }
+.faith-invitation { padding-block: 32px; border-top: 1px solid var(--line); }
+.faith-invitation p { max-width: 850px; margin-inline: auto; }
+.faith-page { padding-block: 20px 48px; }
+.faith-heading { max-width: 940px; margin-inline: auto; }
+.faith-heading h1 { font-size: clamp(2rem, 4vw, 2.5rem); margin-bottom: 12px; }
+.faith-heading .eyebrow { font-size: .875rem; }
+.faith-heading hr { width: 64px; border: 0; border-top: 2px solid var(--gold); margin: 16px auto; }
+.faith-heading > p:last-child { margin-bottom: 18px; }
+.faith-grid { align-items: start; gap: 16px; }
+.faith-card { padding: 14px 16px 6px; }
+.faith-card h2 { display: flex; gap: 10px; align-items: center; font-size: 1.125rem; min-height: 44px; margin: 0 0 8px; }
+.faith-card h2 .faith-icon { color: var(--gold-dark); }
+.faith-article { border-top: 1px solid var(--line); }
+.faith-article h3 { margin: 0; font-family: var(--sans); }
+.article-toggle { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) 20px; align-items: center; gap: 9px; width: 100%; padding: 9px 0; min-height: 44px; border: 0; background: transparent; color: var(--ink); text-align: left; font-size: 1rem; line-height: 1.35; }
+.article-toggle:hover, .article-toggle[aria-expanded="true"] { color: var(--primary); }
+.article-number { color: var(--gold-dark); font-size: .875rem; }
+.article-toggle .faith-icon { width: 20px; height: 20px; }
+.article-body { padding: 12px 2px 20px; overflow-wrap: anywhere; }
+.article-body p { margin-bottom: 18px; }
+.faith-commitment { padding-block: 32px 16px; }
+.faith-commitment h2 { font-size: 1.6rem; }
+.faith-commitment .faith-reference { font-size: .875rem; margin-bottom: 6px; }
+.faith-form-panel { max-width: 850px; margin: 0 auto; padding: 28px; border: 1px solid var(--line); background: var(--cream); border-radius: 12px; }
+.faith-form-panel .text-link, .article-close { border: 0; background: transparent; color: var(--primary); padding: 8px 0; font-size: 1rem; }
+.faith-form-panel fieldset { min-width: 0; margin: 24px 0; padding: 16px; border: 1px solid var(--line); }
+.faith-form-panel legend { font-weight: 600; padding-inline: 6px; }
+.faith-form-panel label { font-size: 1rem; }
+.faith-form-panel textarea { width: 100%; resize: vertical; min-height: 120px; padding: 12px; border: 1px solid var(--control-line); color: var(--ink); background: var(--paper); font: inherit; }
+.faith-form-panel .choice { display: flex; align-items: flex-start; gap: 12px; margin: 12px 0; font-weight: 400; }
+.choice input { flex: 0 0 20px; width: 20px; min-height: 20px; height: 20px; padding: 0; margin-top: 4px; accent-color: var(--primary); }
+.field-error, #faith-submit-error { color: #9d2020; font-size: .9375rem; }
+.field-error:empty, #faith-submit-error:empty, #faith-availability:empty { display: none; }
+#faith-availability { border-left: 3px solid var(--gold-dark); padding-left: 14px; }
+.form-trap, .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.faith-form-panel [aria-invalid="true"] { border-color: #9d2020; }
+.faith-form-panel button:disabled { opacity: .6; cursor: wait; }
+.faith-page [hidden], .purpose [hidden] { display: none !important; }
+@media (min-width: 640px) { .purpose-grid, .faith-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .faith-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 400px) { .faith-form-panel { padding: 16px; } .faith-form-panel fieldset { padding: 10px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .faith-article .article-body[hidden] { display: block !important; } .article-toggle .article-plus, .article-toggle .article-minus, .article-close, #contacto-declaracion, #faith-form-panel { display: none !important; } .faith-grid { display: block; } .faith-card { margin-bottom: 20px; } }

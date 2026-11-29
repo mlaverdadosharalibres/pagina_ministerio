@@ -1,0 +1,26 @@
+<section id="faith-form-panel" class="faith-form-panel" hidden aria-labelledby="faith-form-title">
+  <button type="button" class="text-link" id="close-faith-form">Cerrar formulario {{ icon('chevron-up') }}</button>
+  <div id="faith-form-content">
+    <h2 id="faith-form-title" tabindex="-1">Formulario de contacto</h2><p>Ministerio Evangelístico La Verdad Os Hará Libres</p><p>Completa tus datos y selecciona la información que deseas recibir. Estaremos dispuestos a atender tu consulta.</p><p>Los campos marcados con (*) son obligatorios.</p>
+    <p id="faith-availability" role="status"></p>
+    <form id="faith-contact-form" novalidate data-endpoint="api/contact.php">
+      <fieldset><legend>{{ icon('user') }} Tus datos</legend>
+        <label for="faith-name">Nombre y apellido *</label><input id="faith-name" name="name" autocomplete="name" maxlength="150" placeholder="Escribe tu nombre y apellido" required aria-describedby="error-name"><p class="field-error" id="error-name"></p>
+        <label for="faith-email">Correo electrónico *</label><input id="faith-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="nombre@correo.com" required aria-describedby="error-email"><p class="field-error" id="error-email"></p>
+        <label for="faith-phone">Teléfono o WhatsApp <span id="phone-requirement">(opcional)</span></label><input id="faith-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+56 9 XXXX XXXX" aria-describedby="error-phone"><p class="field-error" id="error-phone"></p>
+      </fieldset>
+      <fieldset id="faith-reasons" aria-describedby="error-reasons"><legend>{{ icon('list-checks') }} ¿En qué podemos ayudarte? *</legend><p>Puedes seleccionar una o más opciones.</p>
+        {% for reason in faith_contact.reasons %}<label class="choice"><input type="checkbox" name="reasons" value="{{ loop.index0 }}"><span>{{ reason }}</span></label>{% endfor %}<p class="field-error" id="error-reasons"></p>
+      </fieldset>
+      <fieldset id="faith-article-select" hidden><legend>¿Sobre qué artículo deseas consultar?</legend><p>Selecciona los artículos de tu interés.</p><p>También puedes dejar esta selección vacía si tu consulta es general.</p>
+        <div class="article-choices">{% for article in faith.articles %}<label class="choice"><input type="checkbox" name="articles" value="{{ article.number }}" disabled><span>{{ '%02d'|format(article.number) }}. {{ article.title }}</span></label>{% endfor %}</div><p class="field-error" id="error-articles"></p>
+      </fieldset>
+      <fieldset><legend>{{ icon('message-circle') }} Comentarios (opcional)</legend><label class="sr-only" for="faith-comments">Comentarios (opcional)</label><textarea id="faith-comments" name="comments" rows="4" maxlength="5000" placeholder="Si deseas agregar alguna pregunta, inquietud o información adicional, puedes escribirla aquí." aria-describedby="comments-help error-comments"></textarea><p id="comments-help">No es necesario redactar un mensaje para enviar tu solicitud.</p><p class="field-error" id="error-comments"></p></fieldset>
+      <fieldset><legend>{{ icon('contact') }} ¿Cómo prefieres que te contactemos?</legend>{% for preference in faith_contact.preferences %}<label class="choice"><input type="radio" name="preference" value="{{ loop.index0 }}"{% if loop.first %} checked{% endif %}><span>{{ preference }}</span></label>{% endfor %}<p class="field-error" id="error-preference"></p></fieldset>
+      <label class="choice">{{ icon('shield-check') }}<input type="checkbox" name="consent" required aria-describedby="error-consent"><span>Autorizo al ministerio a utilizar los datos proporcionados para responder a mi solicitud de contacto.</span></label><a href="#privacidad">Privacidad</a><p class="field-error" id="error-consent"></p>
+      <div class="form-trap" aria-hidden="true"><label for="faith-website">Deja este campo vacío</label><input id="faith-website" name="website" tabindex="-1" autocomplete="off" maxlength="200"></div>
+      <p id="faith-submit-error" role="alert"></p><button class="button" id="faith-submit" type="submit">Enviar solicitud {{ icon('send') }}</button>
+    </form>
+  </div>
+  <div id="faith-success" role="status" tabindex="-1" hidden>{{ icon('check-circle') }}<h2>¡Gracias por contactarnos!</h2><p>Hemos recibido tu solicitud de información. Nos pondremos en contacto contigo a través del medio indicado para atender tu consulta.</p><p><em>Que Dios bendiga tu vida.</em></p><p>Ministerio Evangelístico La Verdad Os Hará Libres</p><button class="button" type="button" id="faith-return">Volver a la declaración de fe</button></div>
+</section>

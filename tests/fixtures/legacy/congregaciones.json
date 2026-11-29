@@ -1,0 +1,38 @@
+[
+  {
+    "id": "congregacion-ejemplo-a",
+    "nombre": "[EJEMPLO] Congregación A",
+    "pais": "ejemplo-a",
+    "region": "[PENDIENTE: región]",
+    "ciudad": "[PENDIENTE: ciudad]",
+    "direccion": "[PENDIENTE: dirección pública]",
+    "pastor": "[PENDIENTE: pastor encargado]",
+    "telefono": "",
+    "whatsapp": "",
+    "correo": "",
+    "mapa": "",
+    "redes": [],
+    "foto": "",
+    "descripcion": "Ficha de ejemplo para mostrar la organización por país, región y ciudad. No corresponde a una congregación real.",
+    "cultos": [],
+    "ejemplo": true
+  },
+  {
+    "id": "congregacion-ejemplo-b",
+    "nombre": "[EJEMPLO] Congregación B",
+    "pais": "ejemplo-b",
+    "region": "[PENDIENTE: región]",
+    "ciudad": "[PENDIENTE: ciudad]",
+    "direccion": "[PENDIENTE: dirección pública]",
+    "pastor": "[PENDIENTE: pastor encargado]",
+    "telefono": "",
+    "whatsapp": "",
+    "correo": "",
+    "mapa": "",
+    "redes": [],
+    "foto": "",
+    "descripcion": "Segunda ficha de ejemplo para demostrar el filtro de países. Reemplace estos datos con información autorizada.",
+    "cultos": [],
+    "ejemplo": true
+  }
+]

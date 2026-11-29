@@ -1,0 +1,15 @@
+FOTOS PARA LA PAGINA
+
+1. Copie aqui sus imagenes JPG, PNG o WebP.
+2. Use nombres simples, por ejemplo santiago.jpg, quito.jpg o pastor-hugo.jpg.
+3. Abra enlaces.ini en la carpeta principal del proyecto.
+4. En la seccion correspondiente escriba: foto = santiago.jpg
+5. Guarde y ejecute VER PAGINA.cmd.
+
+La foto de una congregacion aparece en su tarjeta y su ficha.
+La foto del pastor principal aparece en Contacto.
+Para cambiarla, reemplace el archivo o cambie el nombre en foto =.
+Para ocultarla, deje foto = vacio. No borre archivos todavia referenciados.
+Conviene reducir las fotos grandes antes de copiarlas; no se comprimen automaticamente.
+Solo las imagenes asignadas aparecen en la pagina, pero esta carpeta completa
+se copia a dist: guarde aqui exclusivamente imagenes destinadas a publicarse.

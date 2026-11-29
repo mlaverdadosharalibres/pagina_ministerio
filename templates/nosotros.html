@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import badge %}
+{% from 'faith-icons.html' import icon %}
+{% block content %}
+<section class="page-heading"><div class="container"><p class="eyebrow">Nosotros</p><p class="eyebrow">MINISTERIO EVANGELÍSTICO</p><h1>La Verdad Os Hará Libres</h1><p><em>«Y conoceréis la verdad, y la verdad os hará libres.»</em><br>Juan 8:32</p></div></section>
+<div class="container section content-with-aside">
+  <aside class="local-nav" aria-label="En esta página"><p class="eyebrow">Conozca el ministerio</p><a href="#historia">Nuestra historia</a><a href="#mision">Nuestro propósito</a><a href="#fe">En qué creemos</a><a href="#pastores">Pastores y autoridades</a></aside>
+  <div class="prose">
+    <div class="lead">{{ iglesia.presentacion|markdown }}</div>
+    <section id="historia"><p class="eyebrow">Nuestros inicios</p><h2>Nuestra historia</h2>{{ iglesia.historia|markdown }}</section>
+    <section id="mision" class="purpose"><h2>Nuestro propósito</h2><p>Conoce el propósito que orienta nuestra labor y el compromiso que guía nuestra vida como congregación.</p>
+      <div class="purpose-grid">
+        <article class="purpose-card">{{ icon('compass') }}<h3>Nuestra misión</h3><p>Proclamar el evangelio de Jesucristo, llamando al arrepentimiento y a la fe; enseñar fielmente las Sagradas Escrituras y formar discípulos que vivan en obediencia a Dios, dependiendo del Espíritu Santo y sirviendo al prójimo con amor y compasión.</p><p class="faith-reference">Mateo 28:18-20 · Hechos 1:8</p></article>
+        <article class="purpose-card">{{ icon('eye') }}<h3>Nuestra visión</h3><p>Ser una congregación fiel a las Sagradas Escrituras, centrada en Jesucristo y fortalecida por el Espíritu Santo, cuyos miembros crezcan en santidad, madurez espiritual y comunión, perseverando en la fe y transmitiendo el evangelio a las nuevas generaciones, en espera del regreso del Señor.</p><p class="faith-reference">Efesios 4:11-16 · 2 Pedro 3:18</p></article>
+      </div>
+    </section>
+    <section id="fe" class="faith-invitation">{{ icon('book-open') }}<h2>En qué creemos</h2><p>Nuestra fe y enseñanza se fundamentan en las Sagradas Escrituras. Te invitamos a conocer las convicciones doctrinales que orientan nuestra vida como congregación.</p><a class="button" href="declaracion-de-fe.html">Conocer nuestra declaración de fe {{ icon('arrow-right') }}</a></section>
+    <section id="pastores"><h2>Pastores y autoridades</h2>{% for pastor in pastores %}<article class="person">{% if pastor.foto %}<img src="{{ pastor.foto }}" alt="{{ pastor.nombre }}" width="180" height="180" loading="lazy">{% endif %}{{ badge(pastor) }}<h3>{{ pastor.nombre }}</h3><p class="eyebrow">{{ pastor.cargo }}</p><p>{{ pastor.descripcion }}</p></article>{% else %}<p>[PENDIENTE: incorporar la presentación oficial de los pastores y autoridades.]</p>{% endfor %}</section>
+  </div>
+</div>
+{% endblock %}

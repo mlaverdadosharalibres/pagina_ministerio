@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 660" fill="none">
+  <title>Una Biblia abierta</title>
+  <desc>Ilustración ornamental de una Biblia, una ventana arqueada y una rama de olivo, en tonos marino, crema y dorado.</desc>
+  <path d="M72 590V287a248 248 0 0 1 496 0v303" fill="#203c45"/>
+  <path d="M91 588V285a229 229 0 0 1 458 0v303" stroke="#a59160" stroke-opacity=".48"/>
+  <path d="M116 565V285a204 204 0 0 1 408 0v280" fill="#294650"/>
+  <path d="M142 491V283a178 178 0 0 1 356 0v208" fill="#36525a"/>
+  <path d="M170 415V281a150 150 0 0 1 300 0v134" fill="#476169"/>
+  <path d="M198 396V279a122 122 0 0 1 244 0v117" fill="#5c7477"/>
+  <path d="M224 383V277a96 96 0 0 1 192 0v106" fill="#7b8c87"/>
+  <path d="M252 372V278a68 68 0 0 1 136 0v94" fill="#a0aa98"/>
+  <path d="M282 365v-85a38 38 0 0 1 76 0v85" fill="#c7c6a4"/>
+  <path d="M320 97v290M170 288h300" stroke="#c6b77d" stroke-opacity=".24"/>
+  <path d="m112 473 222 80 225-75-219-63z" fill="#10232c" opacity=".7"/>
+  <path d="m108 430 197 34 28 60-203-41z" fill="#9b8556"/>
+  <path d="m333 524 201-60 18-49-219 49z" fill="#826c44"/>
+  <path d="m113 424 203 29 17 58-208-38z" fill="#d5c79c"/>
+  <path d="m333 511 201-57 13-45-214 44z" fill="#bead7c"/>
+  <path d="M118 414q106-56 215 29l-8 57Q231 429 123 464z" fill="#efe7c8"/>
+  <path d="M333 443q92-80 211-46l-16 56q-116-9-203 47z" fill="#dfd4ae"/>
+  <path d="M118 414q112-51 215 29" stroke="#fff5d9" stroke-width="3"/>
+  <path d="M333 443q98-79 211-46" stroke="#f2e5bd" stroke-width="3"/>
+  <path d="m325 501 8-58" stroke="#9b875e" stroke-width="2"/>
+  <path d="M144 419q80-28 156 18m-151-7q74-23 146 17m-141-7q70-17 138 17m-134-7q64-10 132 17M359 438q78-45 156-31m-159 42q75-41 156-31m-161 42q75-37 157-31m-162 43q78-35 160-32" stroke="#a9976d" stroke-opacity=".65" stroke-width="2"/>
+  <path d="m329 448-9 73 19 25 2-31 12-78" fill="#8b4240"/>
+  <path d="M457 556q62-59 79-153" stroke="#a99e71" stroke-width="2"/>
+  <g fill="#a99e71"><path d="M523 449q-24-8-25-35 23 13 25 35M516 470q25-1 38-23-27 2-38 23M508 483q-27-7-30-33 24 7 30 33M496 503q27 1 42-19-27-1-42 19M483 522q-26-5-28-29 23 7 28 29M472 538q28 4 44-14-23-3-44 14M529 430q20-13 19-37-21 12-19 37"/></g>
+  <path d="M257 561h126" stroke="#c6b77d" stroke-opacity=".5"/>
+  <path d="m320 553 5 8-5 8-5-8z" fill="#c6b77d"/>
+</svg>

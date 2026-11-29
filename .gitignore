@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+dist/
+.build-*/
+.checks/
+.env
+.env.*
+!.env.example
+private/
+*.log
+.DS_Store
+Thumbs.db
+backup/
+.vscode/
+*.db-journal
+*.db-wal
+*.db-shm
+# data/iglesia.db contiene solo información pública y DEBE versionarse.

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="{{ security_policy }}">
+  <meta name="referrer" content="no-referrer">
+  <!-- Estadísticas del servidor: no requieren scripts, píxeles ni cookies.
+       HTTPS, anti-clickjacking y caché se configuran en .htaccess y hPanel. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ iglesia.nombre if active == 'index' else page_title ~ ' | ' ~ iglesia.nombre }}</title>
+  <meta name="description" content="{{ description }}">
+  <meta name="theme-color" content="#384f95">
+  <meta name="robots" content="{{ 'index, follow' if configuracion.publicado else 'noindex, nofollow' }}">
+  <meta property="og:title" content="{{ iglesia.nombre if active == 'index' else page_title ~ ' | ' ~ iglesia.nombre }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="{{ iglesia.nombre }}">
+  {% if base_url %}<link rel="canonical" href="{{ base_url }}{{ filename }}">
+  <meta property="og:url" content="{{ base_url }}{{ filename }}">{% endif %}
+  <link rel="icon" href="assets/icons/favicon.ico?v=20261029" sizes="any">
+  <link rel="icon" href="assets/icons/favicon.svg?v=20261029" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32x32.png?v=20261029" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon-16x16.png?v=20261029" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=20261029" sizes="180x180">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  {% if active in ['nosotros', 'declaracion-de-fe'] %}<link rel="stylesheet" href="assets/css/faith.css">{% endif %}
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="topline"><div class="container"><span>{{ iglesia.identidad }}</span><a href="contacto.html">Sea bienvenido</a></div></div>
+  <header class="site-header">
+    <div class="container brand-row">
+      <a class="brand" href="index.html" aria-label="{{ iglesia.nombre }} — Inicio">
+        <img src="assets/images/identidad/logo-transparente.png" width="1672" height="1544" alt="Logotipo del {{ iglesia.nombre }}">
+        <span><span class="brand-small">Ministerio</span><span class="brand-name">{{ iglesia.nombre_corto }}</span></span>
+      </a>
+      <span class="header-verse">«{{ iglesia.lema }}»<small>{{ iglesia.referencia }}</small></span>
+      <button class="menu-toggle" aria-controls="navegacion" aria-expanded="false" hidden>Menú <span aria-hidden="true">☰</span></button>
+    </div>
+    <nav id="navegacion" aria-label="Navegación principal" class="container main-nav">
+      {% for slug, label, desc in nav %}<a href="{{ slug }}.html"{% if active == slug %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+    </nav>
+  </header>
+  {% if not configuracion.publicado %}<div class="draft-note"><div class="container">Sitio en preparación · Los contenidos pendientes y de ejemplo aún no son información oficial.</div></div>{% endif %}
+  <main id="contenido" tabindex="-1">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><img class="footer-logo" src="assets/images/identidad/logo-transparente.png" width="1672" height="1544" alt="Logotipo del {{ iglesia.nombre }}" loading="lazy"><p class="footer-name">{{ iglesia.nombre }}</p><p>{{ iglesia.identidad }}</p></div>
+      <div><h2>Conózcanos</h2><a href="nosotros.html">Nuestro ministerio</a><a href="declaracion-de-fe.html">Declaración de fe</a><a href="congregaciones.html">Nuestras congregaciones</a></div>
+      <div><h2>Vida ministerial</h2><a href="ministerios.html">Vida congregacional</a><a href="predicaciones.html">Predicaciones</a><a href="actividades.html">Actividades</a><a href="contacto.html">Contacto</a></div>
+    </div>
+    <section class="container" aria-labelledby="privacidad">
+      <h2 id="privacidad">Privacidad</h2>
+      <p>El formulario de contacto solicita los datos que usted autoriza a utilizar para responder a su consulta. No ofrece registros de usuarios ni utiliza rastreadores de navegación propios. Cuando el servicio de contacto está disponible, utiliza una cookie temporal de sesión para proteger el envío. El proveedor de alojamiento puede registrar datos técnicos, como la dirección IP y las páginas solicitadas, para operar el servicio, mantener su seguridad y elaborar estadísticas. Los enlaces externos llevan a servicios con sus propias políticas de privacidad.</p>
+    </section>
+    <div class="container footer-bottom"><span>© {{ year }} {{ iglesia.nombre_corto }}</span><span>{{ iglesia.referencia }}</span></div>
+  </footer>
+</body>
+</html>
