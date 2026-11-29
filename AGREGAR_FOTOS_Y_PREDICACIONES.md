@@ -22,6 +22,12 @@ por una coma. Use `""` si falta el nombre o la fotografía: los campos vacíos n
 muestran. La fotografía es independiente de la imagen del templo y se presenta
 completa, sin recortes. Guarde los cambios y ejecute `VER PAGINA.cmd`.
 
+Ambato utiliza actualmente `assets/images/encargados/1-profesional.png`, una versión
+retocada con IA a partir de `1.jpeg` (el original se conserva). La portada del
+templo es `assets/images/congregaciones/ambato-interior.jpeg`, tomada de
+`INTERIOR-1.jpeg`. Para volver al retrato original, cambie el campo `foto` a
+`assets/images/encargados/1.jpeg`.
+
 El Excel original no se publica ni se importa automáticamente al abrir la página.
 Sus cambios deben incorporarse a la base del proyecto; `DIRECCION` contiene la
 dirección escrita y `LINK_MAPS` puede contener una URL HTTPS o el texto para buscar
