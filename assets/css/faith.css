@@ -21,7 +21,7 @@
 .faith-card h2 .faith-icon { color: var(--gold-dark); }
 .faith-article { border-top: 1px solid var(--line); }
 .faith-article h3 { margin: 0; font-family: var(--sans); }
-.article-toggle { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) 20px; align-items: center; gap: 9px; width: 100%; padding: 9px 0; min-height: 44px; border: 0; background: transparent; color: var(--ink); text-align: justify; font-size: 1rem; line-height: 1.35; }
+.article-toggle { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) 20px; align-items: center; gap: 9px; width: 100%; padding: 9px 0; min-height: 44px; border: 0; background: transparent; color: var(--ink); text-align: start; font-size: 1rem; line-height: 1.35; }
 .article-toggle:hover, .article-toggle[aria-expanded="true"] { color: var(--primary); }
 .article-number { color: var(--gold-dark); font-size: .875rem; }
 .article-toggle .faith-icon { width: 20px; height: 20px; }

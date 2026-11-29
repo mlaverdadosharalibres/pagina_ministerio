@@ -36,6 +36,7 @@ label { display: block; margin-bottom: 6px; font-size: .86rem; font-weight: 600;
 .hero :focus-visible, .site-footer :focus-visible, .contact-band :focus-visible { outline-color: var(--focus); }
 [hidden] { display: none !important; }
 h1, h2, h3 { color: var(--navy); font-family: var(--serif); font-weight: 400; line-height: 1.18; text-wrap: balance; }
+h1, h2, h3, h4, h5, h6, legend, .eyebrow { text-align: start; text-align-last: auto; text-justify: auto; }
 h1 { margin: 12px 0 22px; font-size: clamp(2.4rem, 5.4vw, 4.5rem); }
 h2 { margin: 10px 0 20px; font-size: clamp(1.9rem, 3vw, 2.75rem); }
 h3 { margin: 12px 0; font-size: 1.5rem; }
