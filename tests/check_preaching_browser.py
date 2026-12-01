@@ -24,13 +24,26 @@ try:
                 page.goto(f'{url}/{filename}')
                 page.locator('[data-preaching-grid] article').nth(4).wait_for()
                 assert page.locator('[data-preaching-grid] article').count() == 5
+                assert page.locator('.preaching-summary').count() == 5
+                assert all(page.locator('.preaching-summary').all_text_contents())
+                assert page.locator('iframe').count() == 0
+                first_id = page.locator('[data-preaching-grid] article').first.get_attribute('id').removeprefix('youtube-')
+                page.locator('.preaching-play-button').first.click()
+                assert page.locator('iframe').count() == 1
+                assert first_id in page.locator('iframe').get_attribute('src')
+                assert page.url == f'{url}/{filename}'
+                assert page.locator('iframe').get_attribute('referrerpolicy') == 'strict-origin-when-cross-origin'
+                page.locator('.preaching-play-button').first.click()
+                assert page.locator('iframe').count() == 1
+                assert first_id not in page.locator('iframe').get_attribute('src')
+                assert page.locator('[data-preaching-grid] article').first.locator('button').count() == 1
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (filename, width)
                 if filename == 'index.html':
-                    assert page.locator('iframe').count() == 0
+                    assert page.locator('iframe').count() == 1
                     page.locator('[data-featured-video]').scroll_into_view_if_needed()
                     page.screenshot(path=str(root / f'.checks/preaching-home-{width}.png'))
                     page.locator('[data-featured-video]').click()
-                    assert page.locator('iframe').get_attribute('src').endswith('/yueV0lV3wPA')
+                    assert page.locator('iframe').get_attribute('src').endswith('/yueV0lV3wPA?autoplay=1&rel=0')
                     assert page.locator('iframe').get_attribute('referrerpolicy') == 'strict-origin-when-cross-origin'
                 else:
                     page.locator('[data-preaching-search]').fill('zzzz-no-existe')
@@ -41,11 +54,20 @@ try:
                     page.screenshot(path=str(root / f'.checks/preaching-list-{width}.png'))
         feed = json.loads((root / 'content/preaching-feed.json').read_text(encoding='utf-8'))
         feed['videos'][0]['title'] = '<img src=x onerror=alert(1)>'
+        feed['videos'][0]['summary'] = '<script>alert(1)</script>'
         page.route('**/api/preaching-feed.json', lambda route: route.fulfill(json=feed))
         page.goto(f'{url}/predicaciones.html')
         page.locator('[data-preaching-grid] article').nth(4).wait_for()
         assert page.locator('[data-preaching-grid] h2').first.inner_text() == feed['videos'][0]['title']
         assert page.locator('[data-preaching-grid] h2 img').count() == 0
+        assert page.locator('.preaching-summary').first.inner_text() == '<script>alert(1)</script>'
+        assert page.locator('.preaching-summary script').count() == 0
+        # Compatibilidad con el JSON del hosting anterior a esta entrega.
+        for video in feed['videos']:
+            video.pop('summary', None)
+        page.reload()
+        page.locator('[data-preaching-grid] article').nth(4).wait_for()
+        assert page.locator('.preaching-summary').first.inner_text().startswith('Tema del mensaje:')
         page.unroute('**/api/preaching-feed.json')
         page.route('**/api/preaching-feed.json', lambda route: route.fulfill(status=503, body='error'))
         page.goto(f'{url}/predicaciones.html')

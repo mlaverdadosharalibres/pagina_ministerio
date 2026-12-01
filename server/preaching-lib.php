@@ -5,6 +5,32 @@ if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 const PREACHING_CHANNEL = 'UCKsU3U9cozUSRlZLLAS9iTA';
 const PREACHING_FEED = 'https://www.youtube.com/feeds/videos.xml?channel_id=' . PREACHING_CHANNEL;
 
+function preaching_excerpt(string $text, int $limit = 240): string {
+    // PCRE trabaja en caracteres Unicode, sin exigir la extensión mbstring.
+    $text = trim(preg_replace('/\s+/u', ' ', strip_tags($text)) ?? '');
+    if (preg_match('/^(.{1,' . $limit . '})(?:\s|$)/us', $text, $match) && $match[1] !== $text) {
+        return rtrim($match[1], ' .,;:') . '…';
+    }
+    if (preg_match('/^(.{' . $limit . '})./us', $text, $match)) { return $match[1] . '…'; }
+    return $text;
+}
+
+function preaching_summary(string $id, string $title, string $description): string {
+    static $editorial = null;
+    if ($editorial === null) { $editorial = require __DIR__ . '/preaching-summaries.php'; }
+    if (isset($editorial[$id])) { return preaching_excerpt($editorial[$id]); }
+    $paragraphs = [];
+    foreach (preg_split('/\R/u', strip_tags($description)) ?: [] as $line) {
+        $line = trim($line);
+        // Descarta promoción/contacto en vez de presentarlos como resumen del mensaje.
+        if ($line === '' || preg_match('/https?:|www\.|@|#|\+?\d[\d\s()-]{6,}|facebook|instagram|whatsapp|tiktok|suscr[ií]b|s[uú]scr|s[ií]gu|b[uú]squen|donaci[oó]n|ofrenda|contact|llamad|redes sociales/iu', $line)) { continue; }
+        if (!preg_match('/.{35}/us', $line)) { continue; }
+        $paragraphs[] = $line;
+    }
+    $excerpt = preaching_excerpt(implode(' ', $paragraphs));
+    return $excerpt !== '' ? $excerpt : preaching_excerpt('Tema del mensaje: ' . $title);
+}
+
 function preaching_parse(string $xml): array {
     if (strlen($xml) > 2097152 || stripos($xml, '<!DOCTYPE') !== false || stripos($xml, '<!ENTITY') !== false) {
         throw new RuntimeException('Feed demasiado grande o XML no permitido.');
@@ -28,7 +54,9 @@ function preaching_parse(string $xml): array {
             }
             $date = new DateTimeImmutable($published);
             if ($date->getTimestamp() > time()) { continue; }
-            $videos[$id] = ['id' => $id, 'title' => $title, 'published' => $date->format(DATE_ATOM)];
+            $media = $entry->children('http://search.yahoo.com/mrss/');
+            $videos[$id] = ['id' => $id, 'title' => $title, 'published' => $date->format(DATE_ATOM),
+                'summary' => preaching_summary($id, $title, (string)$media->group->description)];
         }
         usort($videos, fn(array $a, array $b): int => strtotime($b['published']) <=> strtotime($a['published']) ?: strcmp($a['id'], $b['id']));
         if (count($videos) < 5) { throw new RuntimeException('Feed incompleto: se conserva la última lista válida.'); }

@@ -1,31 +1,36 @@
 {
     "channel_id": "UCKsU3U9cozUSRlZLLAS9iTA",
-    "updated_at": "2026-12-01T03:13:09+00:00",
+    "updated_at": "2026-12-01T03:25:39+00:00",
     "videos": [
         {
             "id": "QR9L5pSVq0o",
             "title": "Evangelizando la Poderosa Palabra del Señor Jesucristo por las calles 🇨🇱",
-            "published": "2026-11-30T19:23:19+00:00"
+            "published": "2026-11-30T19:23:19+00:00",
+            "summary": "Evangelización en las calles de Chile, compartiendo la Palabra del Señor Jesucristo."
         },
         {
             "id": "pxPhBuznvrY",
             "title": "ESTUDIO BÍBLICO ¿QUE DICE LA BIBLIA DE LA CONCIENCIA? PASTOR HUGO ALBORNOZ",
-            "published": "2026-11-29T18:57:29+00:00"
+            "published": "2026-11-29T18:57:29+00:00",
+            "summary": "Estudio bíblico sobre la conciencia y lo que las Escrituras enseñan acerca de ella."
         },
         {
             "id": "aQPQXmZiYsM",
             "title": "LA MUCHACHA CAUTIVA QUE NUNCA DEJO DE CREER EN DIOS 🇨🇱 ANIVERSARIO LOS ANGELES",
-            "published": "2026-11-29T00:02:20+00:00"
+            "published": "2026-11-29T00:02:20+00:00",
+            "summary": "Mensaje sobre la muchacha cautiva que mantuvo su fe en Dios, presentado en el aniversario de Los Ángeles."
         },
         {
             "id": "GNmm881z8sM",
             "title": "EVANGELISMO EN SANTIAGO | La libertad de escoger y el peligro de escoger mal",
-            "published": "2026-11-28T03:00:22+00:00"
+            "published": "2026-11-28T03:00:22+00:00",
+            "summary": "Reflexión sobre la libertad de elegir y los peligros de tomar malas decisiones, en una jornada de evangelismo en Santiago."
         },
         {
             "id": "oZbnG1_e7cI",
             "title": "EL PELIGRO DE CAMINAR SIN DISCERNIMIENTO ESPIRITUAL.",
-            "published": "2026-11-27T18:02:43+00:00"
+            "published": "2026-11-27T18:02:43+00:00",
+            "summary": "Mensaje sobre la importancia del discernimiento espiritual y los peligros de caminar sin él."
         }
     ]
 }

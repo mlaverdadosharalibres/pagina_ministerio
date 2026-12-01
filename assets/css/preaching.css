@@ -9,3 +9,11 @@
 .featured-player button span { display: block; font-size: 3rem; margin-bottom: .75rem; }
 [data-preaching-grid] [hidden], .featured-player [hidden] { display: none !important; }
 @media (max-width: 700px) { .featured-message-grid { grid-template-columns: 1fr; } }
+.preaching-player { aspect-ratio: 16 / 9; min-height: 200px; background: #14203b; overflow: hidden; border-radius: .5rem; }
+.preaching-player iframe, .preaching-play-button { display: block; width: 100%; height: 100%; min-height: 200px; border: 0; }
+.preaching-play-button { position: relative; padding: 0; cursor: pointer; background: #14203b; color: white; font: inherit; }
+.preaching-play-button .video-thumbnail { width: 100%; height: 100%; margin: 0; }
+.preaching-play-label { position: absolute; bottom: .6rem; left: .6rem; background: #14203b; color: white; padding: .3rem .7rem; border-radius: .3rem; font-weight: 600; }
+.preaching-play-button:focus-visible { outline: 3px solid #e7c87a; outline-offset: -4px; }
+.preaching-play-button:hover .preaching-play-label { background: #384f95; }
+.preaching-summary { text-align: left; overflow-wrap: anywhere; }

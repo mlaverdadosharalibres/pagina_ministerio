@@ -9,11 +9,20 @@ function feed(int $count = 7): string {
     }
     return $xml . '</feed>';
 }
+check(preaching_summary('nuevo000001', 'La fe', "BÚSQUENOS EN FACEBOOK:\nhttps://example.test\nMI WHATSAPP: +56 9 1234 5678") === 'Tema del mensaje: La fe', 'No debe resumir datos de contacto.');
+check(preaching_summary('nuevo000001', 'La fe', "Un mensaje sobre la fe y la esperanza en tiempos difíciles.\nSuscríbete al canal") === 'Un mensaje sobre la fe y la esperanza en tiempos difíciles.', 'Debe extraer la descripción útil.');
+check(str_contains(preaching_summary('pxPhBuznvrY', 'Título', ''), 'conciencia'), 'Debe conservar el texto editorial.');
+check(preg_match('/^.{1,241}$/us', preaching_excerpt(str_repeat('Reflexión bíblica. ', 100))) === 1, 'El resumen debe ser breve y Unicode válido.');
+check(preaching_excerpt('<b>La fe</b>') === 'La fe', 'No debe conservar etiquetas HTML.');
+$media = str_replace('<feed xmlns=', '<feed xmlns:media="http://search.yahoo.com/mrss/" xmlns=', feed());
+$media = str_replace('</entry>', '<media:group><media:description>Un mensaje sobre la fe y la esperanza en tiempos difíciles.</media:description></media:group></entry>', $media);
+check(preaching_parse($media)[0]['summary'] === 'Un mensaje sobre la fe y la esperanza en tiempos difíciles.', 'Debe leer la descripción media del XML.');
 $directory = sys_get_temp_dir() . '/preaching-test-' . bin2hex(random_bytes(6));
 mkdir($directory);
 $destination = $directory . '/feed.json';
 try {
     $first = preaching_update($destination, fn() => feed(6));
+    check($first['videos'][0]['summary'] === 'Tema del mensaje: Mensaje & reflexión 6', 'Debe incluir un resumen en el JSON.');
     check(count($first['videos']) === 5, 'Debe conservar cinco.');
     check($first['videos'][0]['id'] === 'video000006', 'Debe ordenar por fecha descendente.');
     $next = preaching_update($destination, fn() => feed(7));

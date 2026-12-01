@@ -1,4 +1,20 @@
 "use strict";
+// Solo se carga el reproductor al pulsar; al abrir otro se detiene el anterior.
+let activePreachingPlayer = null;
+function playPreaching(button, id, title) {
+  if (activePreachingPlayer?.frame.isConnected) {
+    activePreachingPlayer.frame.replaceWith(activePreachingPlayer.button);
+  }
+  const frame = document.createElement('iframe');
+  frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+  frame.title = title;
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  button.replaceWith(frame);
+  frame.focus();
+  activePreachingPlayer = {button, frame};
+}
 // El navegador lee una lista generada por Hostinger, nunca consulta el canal.
 document.querySelectorAll('[data-preaching-list]').forEach(async (section) => {
   const grid = section.querySelector('[data-preaching-grid]');
@@ -15,11 +31,13 @@ document.querySelectorAll('[data-preaching-list]').forEach(async (section) => {
       const card = document.createElement('article');
       card.className = 'predicacion-card video-card';
       card.id = `youtube-${video.id}`;
-      const link = document.createElement('a');
-      link.className = 'video-link';
-      link.href = `https://www.youtube.com/watch?v=${video.id}`;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+      const player = document.createElement('div');
+      player.className = 'preaching-player';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'preaching-play-button';
+      button.setAttribute('aria-label', `Reproducir aquí: ${video.title}`);
+      button.addEventListener('click', () => playPreaching(button, video.id, video.title));
       const thumbnail = document.createElement('div');
       thumbnail.className = 'video-thumbnail';
       const img = document.createElement('img');
@@ -32,13 +50,22 @@ document.querySelectorAll('[data-preaching-list]').forEach(async (section) => {
       const title = document.createElement(section.dataset.heading || 'h2');
       title.textContent = video.title;
       const action = document.createElement('span');
-      action.className = 'text-link'; action.textContent = 'Ver en YouTube (otra pestaña)';
-      link.append(thumbnail, title, action);
+      action.className = 'preaching-play-label'; action.textContent = 'Reproducir aquí';
+      button.append(thumbnail, action);
+      player.append(button);
+      const summary = document.createElement('p');
+      summary.className = 'preaching-summary';
+      summary.textContent = typeof video.summary === 'string' && video.summary.trim() ? video.summary : `Tema del mensaje: ${video.title}`;
+      const fallback = document.createElement('a');
+      fallback.className = 'text-link';
+      fallback.href = `https://www.youtube.com/watch?v=${video.id}`;
+      fallback.target = '_blank'; fallback.rel = 'noopener noreferrer';
+      fallback.textContent = 'Si el video no se reproduce, abrir en YouTube';
       const meta = document.createElement('p'); meta.className = 'meta';
       const date = document.createElement('time'); date.dateTime = video.published;
       date.textContent = new Intl.DateTimeFormat('es-CL', {dateStyle: 'long', timeZone: 'America/Santiago'}).format(new Date(video.published));
       meta.append('HUGO ALBORNOZ PREDICAS · ', date);
-      card.append(link, meta); fragment.append(card);
+      card.append(player, title, summary, meta, fallback); fragment.append(card);
     });
     grid.replaceChildren(fragment);
     const checked = new Date(data.updated_at);
@@ -64,13 +91,5 @@ document.querySelectorAll('[data-preaching-list]').forEach(async (section) => {
 
 document.querySelectorAll('[data-featured-video]').forEach(button => {
   button.hidden = false;
-  button.addEventListener('click', () => {
-    const frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/yueV0lV3wPA';
-    frame.title = 'Video destacado del ministerio';
-    frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    button.replaceWith(frame);
-  }, {once: true});
+  button.addEventListener('click', () => playPreaching(button, 'yueV0lV3wPA', 'Video destacado del ministerio'));
 });

@@ -71,3 +71,24 @@ Hostinger. La configuración de GitHub Actions existente publica en GitHub
 Pages, no instala esta tarea ni ejecuta PHP en Hostinger.
 
 Referencia oficial: [Configurar cron en Hostinger](https://www.hostinger.com/support/1583465-how-to-set-up-a-cron-job-at-hostinger/).
+
+## Resúmenes y reproducción dentro de la página
+
+Cada tarjeta permite reproducir el video con YouTube dentro de la página. El
+reproductor se carga después del clic y al abrir otro video se detiene el anterior.
+Se conserva un enlace alternativo para los casos en que YouTube o el propietario
+restrinjan la reproducción integrada. El visitante no necesita salir del sitio
+para los videos que admiten reproducción integrada.
+
+El cron incluye `summary` en cada video. Los cinco videos iniciales tienen
+presentaciones editoriales breves basadas en sus títulos públicos, guardadas en
+`server/preaching-summaries.php` (en Hostinger: `api/preaching-summaries.php`).
+Para los videos nuevos extrae un fragmento de la descripción publicada por el
+canal, omitiendo líneas de contacto, enlaces y promoción. Si no hay descripción
+útil, muestra «Tema del mensaje» y el título. No transcribe el audio ni genera
+resúmenes del contenido que no se haya consultado. Las presentaciones editoriales
+pueden ampliarse por ID de video; el cron las conserva en actualizaciones futuras.
+
+Suba también `api/preaching-summaries.php` al actualizar y ejecute una vez el cron
+para incorporar los resúmenes al JSON existente. El navegador sigue funcionando
+con el formato anterior mientras llega la primera actualización.
