@@ -3,8 +3,8 @@
 `templates/base.html` contiene el aviso común y la CSP en meta, antes de cargar
 recursos. `build.py` genera todas las páginas y `dist/.htaccess` con la misma
 política más las directivas que requieren cabeceras HTTP. Los scripts y estilos se sirven desde el sitio. Las tarjetas
-automáticas cargan miniaturas desde `https://i.ytimg.com`. El video destacado y cada tarjeta de predicación
-crean un iframe de `https://www.youtube-nocookie.com` solo al pulsar reproducir;
+automáticas cargan miniaturas desde `https://i.ytimg.com`. Cada tarjeta de predicación
+crea un iframe de `https://www.youtube-nocookie.com` solo al pulsar reproducir;
 la reproducción comienza tras el clic del visitante; no se carga un reproductor al abrir la página. La CSP permite únicamente ese origen para
 frames. El iframe envía la referencia de origen requerida por YouTube mediante
 `strict-origin-when-cross-origin`; el resto del sitio mantiene `no-referrer`.

@@ -1,12 +1,12 @@
 "use strict";
 // Solo se carga el reproductor al pulsar; al abrir otro se detiene el anterior.
 let activePreachingPlayer = null;
-function playPreaching(button, id, title) {
+function playPreaching(button, id, title, seconds = 0) {
   if (activePreachingPlayer?.frame.isConnected) {
     activePreachingPlayer.frame.replaceWith(activePreachingPlayer.button);
   }
   const frame = document.createElement('iframe');
-  frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+  frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&start=${seconds}`;
   frame.title = title;
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.allowFullscreen = true;
@@ -24,8 +24,8 @@ document.querySelectorAll('[data-preaching-list]').forEach(async (section) => {
     const response = await fetch('api/preaching-feed.json', {cache: 'no-store'});
     if (!response.ok) throw new Error('Lista no disponible');
     const data = await response.json();
-    if (data.channel_id !== 'UCKsU3U9cozUSRlZLLAS9iTA' || !Array.isArray(data.videos) || data.videos.length !== 5 ||
-        new Set(data.videos.map(v => v.id)).size !== 5 || data.videos.some(v => !/^[\w-]{11}$/.test(v.id) || typeof v.title !== 'string' || !v.title.trim() || !Number.isFinite(Date.parse(v.published)))) throw new Error('Lista inválida');
+    if (data.schema_version !== 2 || !Array.isArray(data.videos) || data.videos.length !== 6 ||
+        new Set(data.videos.map(v => v.id)).size !== 6 || data.videos.some(v => !/^[\w-]{11}$/.test(v.id) || typeof v.title !== 'string' || !v.title.trim() || !Number.isFinite(Date.parse(v.published)))) throw new Error('Lista inválida');
     const fragment = document.createDocumentFragment();
     data.videos.sort((a, b) => Date.parse(b.published) - Date.parse(a.published)).forEach(video => {
       const card = document.createElement('article');
@@ -64,13 +64,35 @@ document.querySelectorAll('[data-preaching-list]').forEach(async (section) => {
       const meta = document.createElement('p'); meta.className = 'meta';
       const date = document.createElement('time'); date.dateTime = video.published;
       date.textContent = new Intl.DateTimeFormat('es-CL', {dateStyle: 'long', timeZone: 'America/Santiago'}).format(new Date(video.published));
-      meta.append('HUGO ALBORNOZ PREDICAS · ', date);
-      card.append(player, title, summary, meta, fallback); fragment.append(card);
+      meta.append(date);
+      const scripture = document.createElement('p');
+      scripture.className = 'preaching-scripture';
+      const references = Array.isArray(video.references) ? video.references.filter(r => r && typeof r.reference === 'string') : [];
+      if (references.length) {
+        scripture.append('Cita bíblica: ');
+        references.forEach((reference, index) => {
+          if (index) scripture.append(' · ');
+          scripture.append(reference.reference);
+          if (reference.source === 'video' && Number.isInteger(reference.seconds) && reference.seconds >= 0) {
+            const seek = document.createElement('button');
+            seek.type = 'button'; seek.className = 'scripture-seek';
+            seek.textContent = `Escuchar ${Math.floor(reference.seconds / 60)}:${String(reference.seconds % 60).padStart(2, '0')}`;
+            seek.setAttribute('aria-label', `Escuchar ${reference.reference} en el video`);
+            seek.addEventListener('click', () => {
+              playPreaching(button, video.id, video.title, reference.seconds);
+            });
+            scripture.append(' ', seek);
+          }
+        });
+      } else {
+        scripture.textContent = video.analysis_status === 'complete' ? 'No se identificó una cita bíblica explícita en el video.' : 'Cita bíblica pendiente de confirmar.';
+      }
+      card.append(player, title, scripture, summary, meta, fallback); fragment.append(card);
     });
     grid.replaceChildren(fragment);
     const checked = new Date(data.updated_at);
     const age = Date.now() - checked.getTime();
-    const freshness = Number.isFinite(age) && age > 86400000 ? 'La actualización está demorada; mostramos la última lista disponible.' : 'Los cinco videos más recientes del canal.';
+    const freshness = Number.isFinite(age) && age > 86400000 ? 'La actualización está demorada; mostramos la última lista disponible.' : 'Seis predicaciones recientes del ministerio.';
     status.textContent = freshness;
     if (search) {
       section.querySelector('[data-preaching-search-controls]').hidden = false;
@@ -85,11 +107,6 @@ document.querySelectorAll('[data-preaching-list]').forEach(async (section) => {
       });
     }
   } catch (_) {
-    status.textContent = 'No pudimos cargar las predicaciones. Puede ver los últimos videos en el canal de YouTube.';
+    status.textContent = 'No pudimos cargar las predicaciones. Intente recargar la página en unos minutos.';
   }
-});
-
-document.querySelectorAll('[data-featured-video]').forEach(button => {
-  button.hidden = false;
-  button.addEventListener('click', () => playPreaching(button, 'yueV0lV3wPA', 'Video destacado del ministerio'));
 });

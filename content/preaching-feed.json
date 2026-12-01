@@ -1,36 +1,76 @@
 {
-    "channel_id": "UCKsU3U9cozUSRlZLLAS9iTA",
-    "updated_at": "2026-12-01T03:25:39+00:00",
+    "schema_version": 2,
+    "channel_ids": [
+        "UCKsU3U9cozUSRlZLLAS9iTA",
+        "UCLa8RPIbmwT4-lixKiM3IQA"
+    ],
+    "updated_at": "2026-12-01T19:31:09+00:00",
     "videos": [
+        {
+            "id": "6-kJjZ3lyQE",
+            "title": "¡Qué lamentable! Un matrimonio murió en pleno culto! Tema: Ananías y Safira",
+            "published": "2026-12-01T14:33:31+00:00",
+            "summary": "Tema del mensaje: ¡Qué lamentable! Un matrimonio murió en pleno culto! Tema: Ananías y Safira",
+            "channel_id": "UCKsU3U9cozUSRlZLLAS9iTA",
+            "analysis_status": "pending",
+            "references": [],
+            "analysis_attempts": 0,
+            "analysis_retry_after": 0
+        },
         {
             "id": "QR9L5pSVq0o",
             "title": "Evangelizando la Poderosa Palabra del Señor Jesucristo por las calles 🇨🇱",
             "published": "2026-11-30T19:23:19+00:00",
-            "summary": "Evangelización en las calles de Chile, compartiendo la Palabra del Señor Jesucristo."
+            "summary": "Evangelización en las calles de Chile, compartiendo la Palabra del Señor Jesucristo.",
+            "channel_id": "UCKsU3U9cozUSRlZLLAS9iTA",
+            "analysis_status": "pending",
+            "references": [],
+            "analysis_attempts": 0,
+            "analysis_retry_after": 0
         },
         {
             "id": "pxPhBuznvrY",
             "title": "ESTUDIO BÍBLICO ¿QUE DICE LA BIBLIA DE LA CONCIENCIA? PASTOR HUGO ALBORNOZ",
             "published": "2026-11-29T18:57:29+00:00",
-            "summary": "Estudio bíblico sobre la conciencia y lo que las Escrituras enseñan acerca de ella."
+            "summary": "Estudio bíblico sobre la conciencia y lo que las Escrituras enseñan acerca de ella.",
+            "channel_id": "UCKsU3U9cozUSRlZLLAS9iTA",
+            "analysis_status": "pending",
+            "references": [],
+            "analysis_attempts": 0,
+            "analysis_retry_after": 0
         },
         {
-            "id": "aQPQXmZiYsM",
-            "title": "LA MUCHACHA CAUTIVA QUE NUNCA DEJO DE CREER EN DIOS 🇨🇱 ANIVERSARIO LOS ANGELES",
-            "published": "2026-11-29T00:02:20+00:00",
-            "summary": "Mensaje sobre la muchacha cautiva que mantuvo su fe en Dios, presentado en el aniversario de Los Ángeles."
+            "id": "wChJhihf9PM",
+            "title": "¡LA SANTIDAD: EL REQUISITO PARA ENTRAR AL CIELO!",
+            "published": "2026-10-02T06:00:51+00:00",
+            "summary": "Mensaje sobre la santidad y su importancia en la vida cristiana.",
+            "channel_id": "UCLa8RPIbmwT4-lixKiM3IQA",
+            "analysis_status": "pending",
+            "references": [],
+            "analysis_attempts": 0,
+            "analysis_retry_after": 0
         },
         {
-            "id": "GNmm881z8sM",
-            "title": "EVANGELISMO EN SANTIAGO | La libertad de escoger y el peligro de escoger mal",
-            "published": "2026-11-28T03:00:22+00:00",
-            "summary": "Reflexión sobre la libertad de elegir y los peligros de tomar malas decisiones, en una jornada de evangelismo en Santiago."
+            "id": "RDTPY0Qm6rg",
+            "title": "“LAS COSAS QUE DIOS ABORRECE”",
+            "published": "2026-10-01T18:47:09+00:00",
+            "summary": "Reflexión sobre las cosas que Dios aborrece y el llamado a examinar nuestra conducta.",
+            "channel_id": "UCLa8RPIbmwT4-lixKiM3IQA",
+            "analysis_status": "pending",
+            "references": [],
+            "analysis_attempts": 0,
+            "analysis_retry_after": 0
         },
         {
-            "id": "oZbnG1_e7cI",
-            "title": "EL PELIGRO DE CAMINAR SIN DISCERNIMIENTO ESPIRITUAL.",
-            "published": "2026-11-27T18:02:43+00:00",
-            "summary": "Mensaje sobre la importancia del discernimiento espiritual y los peligros de caminar sin él."
+            "id": "ObKfOOolxqM",
+            "title": "¿QUÉ SIGNIFICA AMAR A DIOS?",
+            "published": "2026-10-01T03:32:46+00:00",
+            "summary": "Mensaje sobre el significado de amar a Dios en la vida cristiana.",
+            "channel_id": "UCLa8RPIbmwT4-lixKiM3IQA",
+            "analysis_status": "pending",
+            "references": [],
+            "analysis_attempts": 0,
+            "analysis_retry_after": 0
         }
     ]
 }

@@ -405,10 +405,11 @@ Pendiente antes del lanzamiento: aportar contenido aprobado, sustituir los ejemp
 
 ## Actualización automática en Hostinger
 
-La portada y Predicaciones muestran cinco videos del canal HUGO ALBORNOZ PREDICAS.
+Inicio y Predicaciones muestran seis videos del ministerio: tres recientes de cada canal configurado.
 La tarea PHP del hosting sustituye los anteriores cada hora cuando hay novedades.
 Consulte [instalación y comprobación](AUTOMATIZACION_PREDICACIONES.md).
-El video destacado de la portada es fijo y se reproduce al pulsar el botón.
+Se retiró el bloque del video de presentación de Inicio. Cada predicación se reproduce dentro de la página.
+Los resúmenes del contenido y las citas con minuto requieren configurar Gemini como indica la guía.
 
 ### Abrir la vista previa con videos
 
@@ -417,4 +418,4 @@ abrirá una dirección `http://127.0.0.1:…/index.html`. No abra `dist/index.ht
 con doble clic: `file://` bloquea la lectura de la lista de predicaciones.
 Pulse Ctrl+C en la ventana de la vista previa para detenerla.
 El servidor solo escucha en su equipo y sirve la carpeta `dist/`; no ejecuta PHP.
-La renovación automática del canal requiere el cron de Hostinger.
+La renovación automática de los canales requiere el cron de Hostinger.
