@@ -409,3 +409,12 @@ La portada y Predicaciones muestran cinco videos del canal HUGO ALBORNOZ PREDICA
 La tarea PHP del hosting sustituye los anteriores cada hora cuando hay novedades.
 Consulte [instalación y comprobación](AUTOMATIZACION_PREDICACIONES.md).
 El video destacado de la portada es fijo y se reproduce al pulsar el botón.
+
+### Abrir la vista previa con videos
+
+Haga doble clic en `VER PAGINA.cmd` y mantenga su ventana abierta. El navegador
+abrirá una dirección `http://127.0.0.1:…/index.html`. No abra `dist/index.html`
+con doble clic: `file://` bloquea la lectura de la lista de predicaciones.
+Pulse Ctrl+C en la ventana de la vista previa para detenerla.
+El servidor solo escucha en su equipo y sirve la carpeta `dist/`; no ejecuta PHP.
+La renovación automática del canal requiere el cron de Hostinger.
