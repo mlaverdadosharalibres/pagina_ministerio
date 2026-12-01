@@ -402,3 +402,10 @@ La migración encontró solo ejemplos, textos pendientes y configuración públi
 Se revisaron las extensiones: Python y Pylance ya están instaladas. No se instaló ninguna extensión adicional. Un visor SQLite no es obligatorio porque `admin.py` permite revisar y modificar datos. Live Server tampoco es necesario; se utiliza `http.server` de Python.
 
 Pendiente antes del lanzamiento: aportar contenido aprobado, sustituir los ejemplos, configurar el repositorio y comprobar el despliegue real y Safari en un dispositivo Apple.
+
+## Actualización automática en Hostinger
+
+La portada y Predicaciones muestran cinco videos del canal HUGO ALBORNOZ PREDICAS.
+La tarea PHP del hosting sustituye los anteriores cada hora cuando hay novedades.
+Consulte [instalación y comprobación](AUTOMATIZACION_PREDICACIONES.md).
+El video destacado de la portada es fijo y se reproduce al pulsar el botón.

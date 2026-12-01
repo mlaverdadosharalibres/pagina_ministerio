@@ -42,7 +42,7 @@ class ContentTests(unittest.TestCase):
         if (self.root / 'content').exists():
             shutil.rmtree(self.root / 'content')
         migrate(self.root)
-        for name in ('declaracion-fe.json', 'contacto-fe.json'):
+        for name in ('declaracion-fe.json', 'contacto-fe.json', 'preaching-feed.json'):
             shutil.copyfile(SOURCE / 'content' / name, self.root / 'content' / name)
         with patch.object(build, "ROOT", self.root), contextlib.redirect_stdout(io.StringIO()):
             return build.build(url)
@@ -119,9 +119,9 @@ class ContentTests(unittest.TestCase):
                 self.change("congregaciones", lambda rows: rows[0].update({field: ""}))
 
     def test_html_is_escaped(self):
-        self.change("predicaciones", lambda rows: rows[0].update(titulo='<script>alert("x")</script>'))
+        self.change("actividades", lambda rows: rows[0].update(titulo='<script>alert("x")</script>'))
         self.generate()
-        html = (self.root / "dist/predicaciones.html").read_text(encoding="utf-8")
+        html = (self.root / "dist/actividades.html").read_text(encoding="utf-8")
         self.assertIn("&lt;script&gt;", html)
         self.assertNotIn('<script>alert("x")</script>', html)
 
@@ -163,7 +163,8 @@ class ContentTests(unittest.TestCase):
         self.assertIn("Domingo · 10:00", html)
         predicacion = (self.root / "dist/predicaciones.html").read_text(encoding="utf-8")
         self.assertNotIn('<audio', predicacion)
-        self.assertIn("https://youtu.be/ejemplo", predicacion)
+        self.assertNotIn("https://youtu.be/ejemplo", predicacion)
+        self.assertIn("data-preaching-list", predicacion)
         self.assertIn('alt="Biblia ilustrada"', (self.root / "dist/galeria.html").read_text(encoding="utf-8"))
 
     def test_add_country_and_congregation_using_only_json(self):

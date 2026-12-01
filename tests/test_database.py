@@ -32,7 +32,7 @@ class DatabaseTests(unittest.TestCase):
         shutil.copytree(SOURCE / 'tests/fixtures/legacy', self.root / 'data')
         self.original = load_json(self.root)
         self.report = migrate(self.root)
-        for name in ('declaracion-fe.json', 'contacto-fe.json'):
+        for name in ('declaracion-fe.json', 'contacto-fe.json', 'preaching-feed.json'):
             shutil.copyfile(SOURCE / 'content' / name, self.root / 'content' / name)
 
     def tearDown(self):
@@ -166,7 +166,7 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(self.generate(), 11)
         migrate(self.root)
         self.assertFalse(list((self.root / 'dist').rglob('*.db')))
-        self.assertEqual({p.relative_to(self.root / 'dist').as_posix() for p in (self.root / 'dist').rglob('*.json')}, {'api/doctrine.json', 'api/options.json'})
+        self.assertEqual({p.relative_to(self.root / 'dist').as_posix() for p in (self.root / 'dist').rglob('*.json')}, {'api/doctrine.json', 'api/options.json', 'api/preaching-feed.json'})
 
     def test_archive_refuses_when_database_differs(self):
         modify(self.root, 'congregaciones', {'nombre':'Cambio'}, {'id':'congregacion-ejemplo-a'})

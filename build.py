@@ -26,8 +26,8 @@ from site_builder.verify import verify_site
 ROOT = Path(__file__).resolve().parent
 SECURITY_POLICY = (
     "default-src 'none'; script-src 'self'; style-src 'self'; "
-    "img-src 'self'; font-src 'self'; media-src 'self'; "
-    "connect-src 'self'; frame-src 'none'; object-src 'none'; "
+    "img-src 'self' https://i.ytimg.com; font-src 'self'; media-src 'self'; "
+    "connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; "
     "base-uri 'none'; form-action 'none'"
 )
 PAGES = [
@@ -159,6 +159,7 @@ def build(base_url=None):
     try:
         shutil.copytree(ROOT / "assets", output / "assets", ignore=shutil.ignore_patterns(".gitkeep"))
         shutil.copytree(ROOT / "server", output / "api")
+        shutil.copyfile(ROOT / "content/preaching-feed.json", output / "api/preaching-feed.json")
         # Las únicas copias públicas son datos doctrinales, nunca configuración ni secretos.
         for source, name in [('declaracion-fe.json', 'doctrine.json'), ('contacto-fe.json', 'options.json')]:
             shutil.copyfile(ROOT / 'content' / source, output / 'api' / name)

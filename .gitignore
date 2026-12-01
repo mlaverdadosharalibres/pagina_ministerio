@@ -16,4 +16,9 @@ backup/
 *.db-journal
 *.db-wal
 *.db-shm
+server/preaching-feed.json
+server/preaching-feed.json.lock
+server/.preaching-*
 # data/iglesia.db contiene solo información pública y DEBE versionarse.
+
+hostinger-predicaciones.zip

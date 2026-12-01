@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   {% if active in ['nosotros', 'declaracion-de-fe'] %}<link rel="stylesheet" href="assets/css/faith.css">{% endif %}
   <script src="assets/js/main.js" defer></script>
+  {% if active in ['index', 'predicaciones'] %}<link rel="stylesheet" href="assets/css/preaching.css"><script src="assets/js/preaching.js" defer></script>{% endif %}
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -53,7 +54,7 @@
     </div>
     <section class="container" aria-labelledby="privacidad">
       <h2 id="privacidad">Privacidad</h2>
-      <p>El formulario de contacto solicita los datos que usted autoriza a utilizar para responder a su consulta. No ofrece registros de usuarios ni utiliza rastreadores de navegación propios. Cuando el servicio de contacto está disponible, utiliza una cookie temporal de sesión para proteger el envío. El proveedor de alojamiento puede registrar datos técnicos, como la dirección IP y las páginas solicitadas, para operar el servicio, mantener su seguridad y elaborar estadísticas. Los enlaces externos llevan a servicios con sus propias políticas de privacidad.</p>
+      <p>El formulario de contacto solicita los datos que usted autoriza a utilizar para responder a su consulta. No ofrece registros de usuarios ni utiliza rastreadores de navegación propios. Cuando el servicio de contacto está disponible, utiliza una cookie temporal de sesión para proteger el envío. El proveedor de alojamiento puede registrar datos técnicos, como la dirección IP y las páginas solicitadas, para operar el servicio, mantener su seguridad y elaborar estadísticas. Las miniaturas de predicaciones se cargan desde YouTube. El reproductor destacado se conecta con YouTube únicamente al pulsar reproducir. Estos servicios reciben datos técnicos de la conexión y tienen sus propias políticas de privacidad. Los enlaces externos llevan a servicios con sus propias políticas de privacidad.</p>
     </section>
     <div class="container footer-bottom"><span>© {{ year }} {{ iglesia.nombre_corto }}</span><span>{{ iglesia.referencia }}</span></div>
   </footer>

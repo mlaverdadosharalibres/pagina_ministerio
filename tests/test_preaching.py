@@ -78,15 +78,16 @@ class PreachingTests(unittest.TestCase):
             sync_preaching(self.root)
         self.assertEqual(self.snapshot(), before)
 
-    def test_build_uses_title_search_and_one_video_link(self):
+    def test_build_uses_automatic_feed_instead_of_editorial_videos(self):
         self.write('[prueba-video]\ntitulo = Título autorizado\nyoutube = https://youtu.be/abcdefghijk\npredicador = Persona distinta\n')
         with patch.object(build, 'ROOT', self.root), contextlib.redirect_stdout(io.StringIO()):
             build.build()
         html = (self.root / 'dist/predicaciones.html').read_text(encoding='utf-8')
-        self.assertIn('data-search-text="Título autorizado"', html)
-        self.assertNotIn('https://i.ytimg.com/', html)
+        self.assertIn('data-preaching-search', html)
+        self.assertIn('data-preaching-grid', html)
+        self.assertIn('https://i.ytimg.com', html)
         self.assertIn('src="' + LOGO + '"', html)
-        self.assertEqual(html.count('href="https://youtu.be/abcdefghijk"'), 1)
+        self.assertNotIn('href="https://youtu.be/abcdefghijk"', html)
         self.assertNotIn('id="categoria"', html)
         self.assertNotIn('<audio', html)
         self.assertNotIn('<iframe', html)

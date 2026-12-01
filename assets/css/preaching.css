@@ -1,0 +1,11 @@
+.featured-message { background: var(--navy, #23345a); color: #fff; }
+.featured-message h2, .featured-message .eyebrow, .featured-message .text-link, .featured-message .meta { color: inherit; }
+.featured-message-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; align-items: center; }
+.featured-player { aspect-ratio: 16 / 9; background: #14203b; border: 1px solid #8c9bb5; border-radius: 1rem; overflow: hidden; }
+.featured-player iframe, .featured-player button { display: block; width: 100%; height: 100%; border: 0; }
+.featured-player button { background: #14203b; color: white; font: inherit; font-size: 1.2rem; cursor: pointer; padding: 1rem; }
+.featured-player button:hover { background: #283e68; }
+.featured-player button:focus-visible { outline: 3px solid #e7c87a; outline-offset: -5px; }
+.featured-player button span { display: block; font-size: 3rem; margin-bottom: .75rem; }
+[data-preaching-grid] [hidden], .featured-player [hidden] { display: none !important; }
+@media (max-width: 700px) { .featured-message-grid { grid-template-columns: 1fr; } }

@@ -12,4 +12,11 @@
   <FilesMatch "\.html$">
     Header always set Cache-Control "no-cache"
   </FilesMatch>
+  <Files "preaching-feed.json">
+    Header always set Cache-Control "no-store"
+  </Files>
 </IfModule>
+# Bloqueos y archivos temporales del cron no son contenido público.
+<FilesMatch "(^\.preaching-|\.lock$)">
+  Require all denied
+</FilesMatch>

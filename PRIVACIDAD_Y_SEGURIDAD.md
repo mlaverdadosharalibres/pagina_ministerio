@@ -2,12 +2,18 @@
 
 `templates/base.html` contiene el aviso común y la CSP en meta, antes de cargar
 recursos. `build.py` genera todas las páginas y `dist/.htaccess` con la misma
-política más las directivas que requieren cabeceras HTTP. Solo se permiten
-scripts, estilos e imágenes locales. El formulario de declaración de fe usa
-fetch al mismo origen y una sesión temporal de seguridad cuando el backend está
-configurado; no hay iframes ni analítica de terceros. Las búsquedas filtran en el navegador.
-Las miniaturas de predicaciones usan la imagen local indicada en
-`predicaciones.ini` o el logotipo; YouTube se abre solo al pulsar el enlace.
+política más las directivas que requieren cabeceras HTTP. Los scripts y estilos se sirven desde el sitio. Las tarjetas
+automáticas cargan miniaturas desde `https://i.ytimg.com`. El video destacado
+crea un iframe de `https://www.youtube-nocookie.com` solo al pulsar reproducir;
+no tiene reproducción automática. La CSP permite únicamente ese origen para
+frames. El iframe envía la referencia de origen requerida por YouTube mediante
+`strict-origin-when-cross-origin`; el resto del sitio mantiene `no-referrer`.
+El aviso de privacidad describe estas conexiones a YouTube.
+
+El formulario usa fetch al mismo origen y una sesión temporal cuando está
+configurado. Las predicaciones se actualizan con un cron PHP de Hostinger y el
+navegador lee un JSON público del mismo sitio. Consulte
+[la instalación de la automatización](AUTOMATIZACION_PREDICACIONES.md).
 
 ## Publicación
 
@@ -21,14 +27,13 @@ Las miniaturas de predicaciones usan la imagen local indicada en
 4. Consulte **Analytics / Traffic** y **Access logs** en hPanel. Las estadísticas
    nativas se calculan a partir de solicitudes al servidor: no necesitan ninguna
    etiqueta HTML, cookie o cabecera de analítica. No agregue Google Analytics,
-   píxeles, embeds ni scripts de analítica automática del proveedor.
+   píxeles ni scripts de analítica automática del proveedor.
 5. Compruebe en el dominio real, con `curl.exe -I https://SU-DOMINIO/`, las
    cabeceras CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy,
    Permissions-Policy, HSTS y Cache-Control. Con `curl.exe -I http://SU-DOMINIO/`
    verifique una redirección a HTTPS. Repita para una página `.html`.
    Si usa CDN, compruebe también sus reglas de caché y cookies y purgue la caché
-   tras publicar. En las herramientas del navegador revise que las cargas solo
-   contacten el dominio propio y que no haya errores CSP. La cookie temporal
+   tras publicar. En las herramientas del navegador revise que las cargas contacten el dominio propio y los orígenes de YouTube descritos arriba y que no haya errores CSP. La cookie temporal
    del formulario debe ser Secure, HttpOnly y SameSite=Strict.
 
 `no-cache` permite almacenar el HTML, pero exige revalidarlo antes de reutilizarlo;
