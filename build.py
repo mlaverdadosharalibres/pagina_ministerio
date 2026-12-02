@@ -20,6 +20,7 @@ from site_builder.content import render_markdown
 from site_builder.congregational_life import load_sections
 from site_builder.encargados import load_encargados
 from site_builder.weekly import load_weekly
+from site_builder.activity_dates import current_activities
 from site_builder.preaching import sync_preaching, add_previews
 from site_builder.verify import verify_site
 
@@ -130,9 +131,9 @@ def build(base_url=None):
     countries = {row["id"]: row for row in data["paises"]}
     churches = {row["id"]: row for row in data["congregaciones"]}
     predicaciones_ordenadas = sorted(data["predicaciones"], key=lambda row: row["fecha"], reverse=True)
-    activities = sorted(data["actividades"], key=lambda row: row["fecha"] or "9999")
-    upcoming = [row for row in activities if not row["fecha"] or row["fecha"] >= date.today().isoformat()]
-    weekly = load_weekly(ROOT, churches)
+    activities = current_activities(sorted(data["actividades"], key=lambda row: row["fecha"] or "9999"), churches, countries)
+    upcoming = activities
+    weekly = current_activities(load_weekly(ROOT, churches), churches, countries, date_field="hasta")
     congregation_groups = [dict(
         iglesia=church,
         semanal=[item for item in weekly if item['congregacion'] == church['id']],

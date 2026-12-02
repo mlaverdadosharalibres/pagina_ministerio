@@ -282,3 +282,5 @@ p, a, h1, h2, h3, dd, figcaption { overflow-wrap: anywhere; }
   .brand-small { font-size: .53rem; }
   .brand-row { gap: 8px; }
 }
+
+[data-activity-item][hidden], [data-activities-empty][hidden] { display: none !important; }

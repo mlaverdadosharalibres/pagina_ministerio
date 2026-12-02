@@ -1,0 +1,15 @@
+.congregation-cover { margin: 1.5rem 0 3rem; border-radius: .5rem; overflow: hidden; background: var(--paper); }
+.congregation-cover img { width: 100%; height: auto; max-height: 34rem; object-fit: cover; object-position: center; display: block; }
+.congregation-story { min-width: 0; }
+.congregation-story .lead, .congregation-story h2 { text-align: left; }
+.encargados-portrait { max-width: 28rem; margin: 2rem auto 3rem; background: var(--white); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.encargados-portrait > img { display: block; width: 100%; height: auto; max-height: 38rem; object-fit: contain; background: #f1f3f8; }
+.encargados-portrait figcaption { text-align: center; text-align-last: center; padding: 1.6rem 1.25rem 1.8rem; border-top: 3px solid var(--gold); }
+.portrait-label { display: block; font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 1rem; }
+.portrait-name { display: block; font-family: var(--serif); font-size: clamp(1.4rem, 2.5vw, 1.85rem); line-height: 1.25; color: var(--navy-deep); text-align: center; text-wrap: balance; }
+.portrait-role { display: block; font-size: .9rem; color: var(--muted); margin-top: .4rem; }
+.portrait-divider { display: block; font: italic 1.5rem var(--serif); color: var(--gold-dark); margin: .65rem 0; }
+.congregation-leadership { margin-block: 2rem; }
+.congregation-leadership .portrait-name { text-align: left; }
+.congregation-detail .detail-sidebar { align-self: start; border-radius: .3rem; }
+@media (max-width: 599px) { .congregation-cover img { min-height: 13rem; object-fit: contain; } .encargados-portrait { width: 100%; } }

@@ -1,5 +1,6 @@
 """Agenda semanal editable, separada del catálogo de servicios."""
 from configparser import ConfigParser, Error
+from datetime import date
 from .data import ContentError, validate_string
 
 
@@ -13,7 +14,7 @@ def load_weekly(root, churches):
     except Error as exc:
         raise ContentError(f'agenda_semanal.ini: {exc}') from exc
     result = []
-    fields = ('titulo', 'dia', 'hora', 'fin', 'periodo', 'lugar', 'dirige', 'descripcion', 'congregacion')
+    fields = ('titulo', 'dia', 'hora', 'fin', 'periodo', 'lugar', 'dirige', 'descripcion', 'congregacion', 'hasta')
     for ident in config.sections():
         item = {key: config[ident].get(key, '').strip() for key in fields}
         item['id'] = ident
@@ -27,5 +28,10 @@ def load_weekly(root, churches):
             raise ContentError(f'agenda_semanal.ini [{ident}]: fin debe ser posterior a hora.')
         if item['congregacion'] not in churches:
             raise ContentError(f'agenda_semanal.ini [{ident}]: congregación desconocida.')
+        if item['hasta']:
+            try:
+                date.fromisoformat(item['hasta'])
+            except ValueError as exc:
+                raise ContentError(f'agenda_semanal.ini [{ident}]: hasta debe ser AAAA-MM-DD.') from exc
         result.append(item)
     return result

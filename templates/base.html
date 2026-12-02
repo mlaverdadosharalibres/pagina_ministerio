@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   {% if active in ['nosotros', 'declaracion-de-fe'] %}<link rel="stylesheet" href="assets/css/faith.css">{% endif %}
   <script src="assets/js/main.js" defer></script>
+  {% if active in ['index', 'actividades'] %}<script src="assets/js/activity-dates.js" defer></script>{% endif %}
+  {% if congregacion is defined %}<link rel="stylesheet" href="assets/css/congregation-detail.css">{% endif %}
   {% if active in ['index', 'predicaciones'] %}<link rel="stylesheet" href="assets/css/preaching.css"><script src="assets/js/preaching.js" defer></script>{% endif %}
 </head>
 <body>

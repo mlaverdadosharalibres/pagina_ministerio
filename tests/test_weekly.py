@@ -27,3 +27,8 @@ class WeeklyTests(unittest.TestCase):
     def test_unknown_church(self):
         with self.assertRaises(ContentError):
             self.load(church='missing')
+
+    def test_optional_expiry_date(self):
+        self.assertEqual(self.load('hasta = 2026-12-31')[0]['hasta'], '2026-12-31')
+        with self.assertRaises(ContentError):
+            self.load('hasta = 2026-02-31')

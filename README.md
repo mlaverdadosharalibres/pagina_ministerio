@@ -419,3 +419,21 @@ con doble clic: `file://` bloquea la lectura de la lista de predicaciones.
 Pulse Ctrl+C en la ventana de la vista previa para detenerla.
 El servidor solo escucha en su equipo y sirve la carpeta `dist/`; no ejecuta PHP.
 La renovación automática de los canales requiere el cron de Hostinger.
+
+## Actividades vigentes y congregaciones
+
+Las actividades con fecha se muestran hasta terminar ese día en la zona horaria
+de la congregación (Chile o Ecuador). Las futuras permanecen visibles. El navegador
+revisa el vencimiento al abrir la página, cada minuto y al regresar a la pestaña;
+no requiere republicar el sitio ni ejecutar un cron. El generador también omite
+las actividades que ya vencieron. Los registros se conservan en SQLite.
+Las predicaciones, las fotografías y los cultos semanales sin fecha de término
+no caducan. Para una serie temporal en `agenda_semanal.ini`, use
+`hasta = AAAA-MM-DD`; el estudio de octubre a diciembre vence el 31-12-2026.
+
+Para importar datos públicos del Excel, ejecute:
+`python scripts/importar_congregaciones_excel.py --archivo Congregaciones/INFO_CONGREGACIONES.xlsx`.
+Lee congregaciones y horarios, crea respaldo y busca las imágenes `Interior…`
+y `Encargados…` en la carpeta de cada ciudad. Conserva retratos ya configurados.
+Después genere el sitio con `VER PAGINA.cmd` o `python build.py`.
+Los nombres de encargado y esposa aparecen bajo el retrato como pie de foto.

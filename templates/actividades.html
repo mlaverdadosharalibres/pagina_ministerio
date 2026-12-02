@@ -11,9 +11,9 @@
   <p>{{ pais_por_id[grupo.iglesia.pais].nombre }} · Horarios locales de esta congregación.</p>
   <p><a class="text-link" href="congregacion-{{ grupo.iglesia.id }}.html">Ver ubicación y contacto</a></p>
   <h3>Agenda semanal</h3>
-  <div class="life-grid">
+  <div class="life-grid" data-activity-list>
     {% for item in grupo.semanal %}
-    <article class="simple-card life-card" id="{{ item.id }}">
+    <article class="simple-card life-card" id="{{ item.id }}" data-activity-item data-expires-on="{{ item.expires_on }}" data-event-timezone="{{ item.timezone }}">
       <h4>{{ item.titulo }}</h4>
       <p><strong>{{ item.dia }} · {{ item.hora }}{% if item.fin %}–{{ item.fin }}{% endif %} hrs</strong></p>
       {% if item.periodo %}<p>{{ item.periodo }}</p>{% endif %}
@@ -24,10 +24,10 @@
         <a class="text-link" href="congregacion-{{ item.congregacion }}.html">Ver ubicación y contacto de la iglesia</a>
       </details>
     </article>
-    {% else %}<p>Esta congregación aún no tiene reuniones habituales publicadas.</p>{% endfor %}
+    {% endfor %}<p data-activities-empty{% if grupo.semanal %} hidden{% endif %}>Esta congregación aún no tiene reuniones habituales vigentes publicadas.</p>
   </div>
 <h3>Encuentros especiales</h3>
-<div class="activity-grid">{% for item in grupo.actividades %}<article class="activity-card" id="{{ item.id }}"><div class="activity-date">{% if item.fecha %}<time datetime="{{ item.fecha }}">{{ item.fecha|fecha }}</time>{% else %}<span>Fecha<br>por confirmar</span>{% endif %}{% if item.hora %}<span>{{ item.hora }} · hora local</span>{% endif %}</div><div>{{ badge(item) }}<h4>{{ item.titulo }}</h4><p>{{ item.descripcion }}</p><a class="text-link" href="congregacion-{{ item.congregacion }}.html">{{ congregacion_por_id[item.congregacion].nombre }} <span aria-hidden="true">→</span></a>{% if item.foto %}<img class="activity-photo" src="{{ item.foto }}" alt="{{ item.titulo }}" width="600" height="400" loading="lazy">{% endif %}</div></article>{% else %}{{ empty('Nuevas actividades por anunciar', 'Consulte aquí los próximos encuentros confirmados.') }}{% endfor %}</div></section>
+<div class="activity-grid" data-activity-list>{% for item in grupo.actividades %}<article class="activity-card" id="{{ item.id }}" data-activity-item data-expires-on="{{ item.expires_on }}" data-event-timezone="{{ item.timezone }}"><div class="activity-date">{% if item.fecha %}<time datetime="{{ item.fecha }}">{{ item.fecha|fecha }}</time>{% else %}<span>Fecha<br>por confirmar</span>{% endif %}{% if item.hora %}<span>{{ item.hora }} · hora local</span>{% endif %}</div><div>{{ badge(item) }}<h4>{{ item.titulo }}</h4><p>{{ item.descripcion }}</p><a class="text-link" href="congregacion-{{ item.congregacion }}.html">{{ congregacion_por_id[item.congregacion].nombre }} <span aria-hidden="true">→</span></a>{% if item.foto %}<img class="activity-photo" src="{{ item.foto }}" alt="{{ item.titulo }}" width="600" height="400" loading="lazy">{% endif %}</div></article>{% endfor %}<div data-activities-empty{% if grupo.actividades %} hidden{% endif %}>{{ empty('Nuevas actividades por anunciar', 'Consulte aquí los próximos encuentros confirmados.') }}</div></div></section>
 {% endfor %}
 </div>
 <p class="container section">Conozca también nuestros servicios en <a href="ministerios.html">Vida congregacional</a>.</p>
