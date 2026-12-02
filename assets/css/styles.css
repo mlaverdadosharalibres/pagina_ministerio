@@ -286,8 +286,8 @@ p, a, h1, h2, h3, dd, figcaption { overflow-wrap: anywhere; }
 [data-activity-item][hidden], [data-activities-empty][hidden] { display: none !important; }
 
 /* Fotografías del directorio y país: proporciones discretas y uniformes. */
-.church-card .card-photo { display: block; width: 100%; height: 200px; aspect-ratio: auto; object-fit: contain; background: var(--paper); }
-.church-card .photo-reserved { height: 200px; }
+.church-card .card-photo { display: block; width: 100%; height: 240px; padding: 8px; border-bottom: 1px solid #c7b17d; aspect-ratio: auto; object-fit: contain; background: var(--paper); }
+.church-card .photo-reserved { height: 240px; }
 .country-label { display: inline-flex; align-items: center; gap: .5rem; }
 .country-label .country-flag-small { display: block; flex: 0 0 24px; width: 24px; height: 16px; object-fit: contain; border-radius: 2px; box-shadow: 0 0 0 1px var(--line); }
-@media (max-width: 599px) { .church-card .card-photo, .church-card .photo-reserved { height: 180px; } }
+@media (max-width: 599px) { .church-card .card-photo, .church-card .photo-reserved { height: 220px; } }

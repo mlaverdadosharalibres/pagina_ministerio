@@ -8,4 +8,6 @@ Prompt del retoque de Calderón:
 
 Las pruebas generadas para las portadas no se incorporaron porque alteraban detalles de los letreros. Se conservan sus fotografías originales.
 
-Presentación: portadas de hasta 280 px de alto (200 px en móvil); retratos de 320 px (280 px en móvil), sin recorte; fotos del directorio de 200 px (180 px en móvil). Banderas de 24 × 16 px con el nombre del país al lado.
+Presentación: portadas de hasta 400 px de alto (280 px en móvil); retratos de 440 px (360 px en móvil), sin recorte; fotos del directorio de 240 px (220 px en móvil). Banderas de 24 × 16 px con el nombre del país al lado.
+
+Se incorpora un marco claro con borde dorado suave y sombra discreta.

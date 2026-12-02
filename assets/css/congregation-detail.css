@@ -1,9 +1,9 @@
-.congregation-cover { max-width: 800px; margin: 1.5rem auto 2rem; border-radius: .5rem; overflow: hidden; background: var(--paper); }
-.congregation-cover img { width: 100%; height: 280px; object-fit: contain; object-position: center; display: block; }
+.congregation-cover { max-width: 740px; margin: 1.5rem auto 2rem; border-radius: .5rem; overflow: hidden; background: var(--paper); }
+.congregation-cover img { width: 100%; height: 400px; object-fit: contain; object-position: center; display: block; }
 .congregation-story { min-width: 0; }
 .congregation-story .lead, .congregation-story h2 { text-align: left; }
-.encargados-portrait { width: 100%; max-width: 300px; margin: 1.5rem auto 2rem; background: var(--white); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
-.encargados-portrait > img { display: block; width: 100%; height: 320px; object-fit: contain; background: #f1f3f8; }
+.encargados-portrait { width: 100%; max-width: 360px; margin: 1.5rem auto 2rem; background: var(--white); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.encargados-portrait > img { display: block; width: 100%; height: 440px; object-fit: contain; background: #f1f3f8; }
 .encargados-portrait figcaption { text-align: center; text-align-last: center; padding: 1.2rem 1rem; border-top: 3px solid var(--gold); }
 .portrait-label { display: block; font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 1rem; }
 .portrait-name { display: block; font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.25; color: var(--navy-deep); text-align: center; text-wrap: balance; }
@@ -12,4 +12,14 @@
 .congregation-leadership { margin-block: 2rem; }
 .congregation-leadership .portrait-name { text-align: left; }
 .congregation-detail .detail-sidebar { align-self: start; border-radius: .3rem; }
-@media (max-width: 599px) { .congregation-cover img { height: 200px; } .encargados-portrait { max-width: 280px; } .encargados-portrait > img { height: 280px; } }
+@media (max-width: 599px) { .congregation-cover img { height: 280px; } .encargados-portrait { max-width: 320px; } .encargados-portrait > img { height: 360px; } }
+
+/* Marco sobrio: borde dorado suave, paspartú claro y sombra ligera. */
+.congregation-cover, .encargados-portrait {
+  padding: 10px;
+  border: 1px solid #c7b17d;
+  background: #fffdf8;
+  box-shadow: 0 4px 16px rgb(35 46 73 / 8%);
+}
+.congregation-cover img, .encargados-portrait > img { border-radius: 3px; background: #f5f2eb; }
+.encargados-portrait figcaption { margin-top: 10px; }
