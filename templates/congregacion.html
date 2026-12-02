@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'macros.html' import heading, badge, contact_links, map_link %}
+{% from 'macros.html' import heading, badge, contact_links, map_link, country_label %}
 {% block content %}
 {% set c = congregacion %}
 {% set familia = encargados.get(c.id, {}) %}
@@ -24,7 +24,7 @@
       </figure>
       {% elif c.pastor %}<div class="congregation-leadership"><p class="eyebrow">Encargado de la obra</p><p class="portrait-name">{{ c.pastor }}</p>{% if familia.get('esposa') %}<p class="portrait-name">{{ familia.esposa }}</p><p>Esposa del encargado</p>{% endif %}</div>{% endif %}
       <h2>Cómo encontrarnos</h2>
-      <dl class="information"><dt>País</dt><dd>{{ pais_por_id[c.pais].nombre }}</dd>{% if c.region %}<dt>Región</dt><dd>{{ c.region }}</dd>{% endif %}<dt>Ciudad</dt><dd>{{ c.ciudad or 'Por confirmar' }}</dd><dt>Dirección</dt><dd>{{ c.direccion or 'Dirección por confirmar' }}</dd></dl>
+      <dl class="information"><dt>País</dt><dd>{{ country_label(pais_por_id[c.pais]) }}</dd>{% if c.region %}<dt>Región</dt><dd>{{ c.region }}</dd>{% endif %}<dt>Ciudad</dt><dd>{{ c.ciudad or 'Por confirmar' }}</dd><dt>Dirección</dt><dd>{{ c.direccion or 'Dirección por confirmar' }}</dd></dl>
       {% if c.mapa %}{{ map_link(c) }}{% else %}<p class="availability">Ubicación en el mapa pendiente de confirmar.</p>{% endif %}
       {% if c.ministerios_locales %}<h2>Vida congregacional</h2>{% for ministerio in c.ministerios_locales %}<h3><a href="ministerios.html#{{ ministerio.id }}">{{ ministerio.nombre }}</a></h3><p>{{ ministerio.descripcion }}</p>{% endfor %}{% endif %}
     </section>

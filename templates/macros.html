@@ -81,3 +81,7 @@ Ver ubicación en el mapa <span aria-hidden="true">↗</span></a>{% endif %}
 </div>
 {% if item.redes %}<ul class="social-links">{% for red in item.redes %}<li><a href="{{ red.url }}" rel="noopener noreferrer">{{ social_icon(red.nombre) }}<span>{{ red.nombre }}</span> <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>{% endif %}
 {% endmacro %}
+
+{% macro country_label(country) -%}
+<span class="country-label">{% set flag = {'Chile': 'chile', 'Ecuador': 'ecuador'}.get(country.nombre) %}{% if flag %}<img class="country-flag-small" src="assets/icons/banderas/{{ flag }}.svg" width="24" height="16" alt="" aria-hidden="true">{% endif %}<span>{{ country.nombre }}</span></span>
+{%- endmacro %}

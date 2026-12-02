@@ -29,6 +29,10 @@ try:
                 assert figure.locator('figcaption .portrait-name').count() == 2
                 image_box = figure.locator('img').bounding_box()
                 caption_box = figure.locator('figcaption').bounding_box()
+                assert image_box['height'] <= (280 if width < 600 else 320)
+                assert figure.bounding_box()['width'] <= 300
+                assert page.locator('.congregation-cover img').bounding_box()['height'] <= (200 if width < 600 else 280)
+                assert page.locator('.country-flag-small').get_attribute('src').endswith('/ecuador.svg')
                 assert caption_box['y'] >= image_box['y'] + image_box['height'] - 1
                 assert page.locator('dl').filter(has_text='Encargado').count() == 0
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
@@ -39,6 +43,19 @@ try:
                     assert 'Domingo · 10:00' in page.locator('.schedule').inner_text()
                     figure.screenshot(path=str(ROOT / f'.checks/calderon-encargados-{width}.png'))
                     page.screenshot(path=str(ROOT / f'.checks/calderon-pagina-{width}.png'), full_page=True)
+            page.goto(base + '/congregaciones.html')
+            for card in page.locator('.church-card').all():
+                flag = card.locator('.country-flag-small')
+                flag.scroll_into_view_if_needed()
+                assert flag.count() == 1
+                country = card.locator('.country-label').text_content().strip()
+                assert flag.get_attribute('src').endswith('/' + {'Chile': 'chile', 'Ecuador': 'ecuador'}[country] + '.svg')
+                assert flag.bounding_box()['width'] == 24
+                assert flag.evaluate('(img) => img.complete && img.naturalWidth > 0')
+                if card.locator('.card-photo').count():
+                    assert card.locator('.card-photo').bounding_box()['height'] <= 200
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.screenshot(path=str(ROOT / f'.checks/directorio-{width}.png'), full_page=True)
         page.goto(base + '/actividades.html')
         assert page.locator('#aniversario-iglesia-central-2026').count() == 0
         # Agregar fechas controladas: verifica el paso de día en ambos países sin recompilar.
