@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/contact-lib.php';
+require __DIR__ . '/contact-config.php';
+require __DIR__ . '/contact-smtp.php';
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store');
@@ -15,14 +17,15 @@ $unavailable = 'El envío está temporalmente indisponible o pendiente de config
 try {
     $method = $_SERVER['REQUEST_METHOD'] ?? '';
     if (!in_array($method, ['GET', 'POST'], true)) { header('Allow: GET, POST'); respond(405, ['message' => 'Método no permitido.']); }
-    $config = ['to' => getenv('CONTACT_TO') ?: '', 'from' => getenv('CONTACT_FROM') ?: ''];
-    $directory = realpath(getenv('CONTACT_RATE_DIR') ?: '');
     $publicRoot = realpath(dirname(__DIR__));
-    $secret = getenv('CONTACT_RATE_SECRET') ?: '';
-    $origin = rtrim(getenv('CONTACT_ORIGIN') ?: '', '/');
+    $settings = contact_settings($publicRoot);
+    $config = ['to' => $settings['to'], 'from' => $settings['from']];
+    $directory = realpath($settings['directory']);
+    $secret = $settings['secret'];
+    $origin = $settings['origin'];
     $validEmails = true;
     foreach ($config as $email) if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $email)) $validEmails = false;
-    $ready = getenv('CONTACT_ENABLED') === '1' && $validEmails && function_exists('mail')
+    $ready = $settings['enabled'] && $validEmails && ($settings['smtp'] ? extension_loaded('openssl') : function_exists('mail'))
         && strlen($secret) >= 32 && $directory && is_writable($directory)
         && $directory !== $publicRoot && !str_starts_with($directory, $publicRoot . DIRECTORY_SEPARATOR)
         && preg_match('~^https://[a-zA-Z0-9.-]+(?::[0-9]+)?$~D', $origin);
@@ -50,7 +53,8 @@ try {
     if ($errors) respond(422, ['message' => 'Revisa los campos indicados.', 'errors' => $errors]);
     $fingerprint = hash_hmac('sha256', json_encode($data), $secret);
     if (($_SESSION['accepted_hash'] ?? '') === $fingerprint && ($_SESSION['accepted_at'] ?? 0) > time() - 900) respond(200, ['accepted' => true]);
-    if (!contact_send($data, $options, $doctrine, $config, 'mail')) respond(502, ['message' => 'El servicio de correo no aceptó la solicitud. Tus datos se conservan; puedes reintentar.']);
+    $accepted = $settings['smtp'] ? contact_smtp_send($data, $options, $doctrine, $settings) : contact_send($data, $options, $doctrine, $config, 'mail');
+    if (!$accepted) respond(502, ['message' => 'El servicio de correo no aceptó la solicitud. Tus datos se conservan; puedes reintentar.']);
     $_SESSION['accepted_hash'] = $fingerprint;
     $_SESSION['accepted_at'] = time();
     respond(200, ['accepted' => true]);

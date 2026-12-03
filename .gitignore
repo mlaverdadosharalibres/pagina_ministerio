@@ -22,3 +22,6 @@ server/.preaching-*
 # data/iglesia.db contiene solo información pública y DEBE versionarse.
 
 hostinger-predicaciones.zip
+
+contacto-password.txt
+contacto-private/

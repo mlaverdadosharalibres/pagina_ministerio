@@ -1,0 +1,2 @@
+PHPMailer 7.3.0 (LGPL-2.1), archivos sin modificar de https://github.com/PHPMailer/PHPMailer/tree/v7.3.0/src
+Se incluyen PHPMailer.php, SMTP.php, Exception.php y LICENSE.

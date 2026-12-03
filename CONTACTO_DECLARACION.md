@@ -1,5 +1,7 @@
 # Declaración de fe y contacto
 
+**Actualización:** el correo oficial está confirmado. Para activar el envío SMTP en Hostinger, seguir [ACTIVAR_FORMULARIO_HOSTINGER.md](ACTIVAR_FORMULARIO_HOSTINGER.md). Las instrucciones mail() de abajo corresponden al transporte anterior.
+
 Implementación local: `declaracion-de-fe.html`, generada por `python build.py`.
 No se ha publicado ni enviado ningún correo real. El correo general del ministerio
 no está configurado en la base actual; el envío permanece pendiente.
